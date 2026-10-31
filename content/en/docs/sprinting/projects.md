@@ -21,7 +21,7 @@ A project's total is named after its type, such as "Book total" for a book.
 
 Each project, part and task in Projects has a project code. A project code starts with `#` in a command, and a dot separates the project's code from the part's code.
 
-The examples on this page use two projects: Moby's Kicks, with the code `moby`, and Mars Trilogy, with the code `mars`. Chapter 2 of Moby's Kicks has the code `ch2`, so `#moby.ch2` is the code for Chapter 2 of Moby's Kicks.
+The examples on this page use two projects: Moby's Kicks, with the code `moby`, and Mars Trilogy, with the code `mars`. Both codes were typed into the **Codes** box, so they differ from the codes Sprinto makes by default. Chapter 2 of Moby's Kicks has the code `ch2`, so `#moby.ch2` is the code for Chapter 2 of Moby's Kicks.
 
 ### How codes are made
 
