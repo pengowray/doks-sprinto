@@ -92,7 +92,7 @@ Sprinto automatically pings people who joined a recent sprint, but that automati
 
 Sets the default start time, length and chimes for sprints on your server, or in one channel, so {{<slashembed name="sprint">}} does what your server actually wants. The default fills in any option the person starting a sprint doesn't type: with a default of `20 in 5`, `/sprint 30` starts a 30-minute sprint in 5 minutes.
 
-Sprinto's built-in default is a 15-minute sprint, starting in 1 minute, with no chime, and late word counts accepted for 10 minutes after time's up. A long-form channel might prefer `for 30 minutes in 1-2 minutes`.
+Sprinto's built-in default is a 15-minute sprint, starting in 1 minute, with no chime, and late edits to word counts allowed until 10 minutes after time's up or 5 minutes after word counts are due, whichever is later. A long-form channel might prefer `for 30 minutes in 1-2 minutes`.
 
 `/settings sprint-defaults` opens on the server default. On a new server, the panel looks something like this:
 
@@ -104,7 +104,7 @@ Nothing is set for this server, so a plain `/sprint` uses the bot's defaults:
 
 * Start: **in 1 min**
 * Length: **15 min**
-* Late edits: allowed for **10 min** after time's up
+* Late edits: allowed until **10 min** after time's up or **5 min** after word counts are due, whichever is later
 
 No channel or server default is set. The buttons below set one for this channel.
 {{</reply>}}

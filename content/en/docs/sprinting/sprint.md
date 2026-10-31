@@ -60,6 +60,8 @@ Pick a suggestion to put it in the box, or send what you typed.
 
 Sprinto ignores small joining words, so `starting in 8`, `run for 30 minutes` and `start a 30 minute sprint` all work. Quote marks around a pasted command are ignored, and so is a pasted `options:` label.
 
+A number on its own after an option's value starts a new option. In `in 5 10`, the 10 is the length: a 10-minute sprint that starts in 5 minutes. In `for 20 5`, the 5 is the wait: a 20-minute sprint that starts in 5 minutes. A number after hours is still part of the same time, in minutes: `in 1h 30` waits 90 minutes.
+
 You can also start a sprint by mentioning Sprinto: `@Sprinto sprint 20`, or the short form `@Sprinto s 20`. `@Sprinto s` on its own starts the default sprint. `_sprint 20` and `_s 20` work too, and so do `@Sprinto start sprint 20`, `@Sprinto run sprint 20` and `@Sprinto war start 20`.
 
 ## "for"
@@ -84,8 +86,8 @@ Set the sprint length: how long everyone writes.
 {{</alts>}}
 A 20-minute sprint. A number with no unit is in minutes.
 
-Length, start time, `endtime` and `late` together:
-{{<slash name="sprint" key0="options" val0="{{<tag-duration `for 15 minutes`>}} {{<tag-when `in 1 min`>}} {{<tag-endtime `end 3 min`>}} {{<tag-endtime `late 10 min`>}}" >}}
+Length, start time, `endtime` and `deadline` together:
+{{<slash name="sprint" key0="options" val0="{{<tag-duration `for 15 minutes`>}} {{<tag-when `in 1 min`>}} {{<tag-endtime `end 3 min`>}} {{<tag-late `deadline 10 min`>}}" >}}
 
 ### for the next
 
@@ -151,6 +153,24 @@ You can list more than one mark with a slash, and Sprinto takes whichever comes 
 
 Several marks are mostly useful in a channel's default sprint. A default like this must also include `for at least`.
 
+To end on the next mark of a regular spacing, use `until next`:
+
+{{<slash name="sprint" key0="options" val0="until next 5" >}}
+{{<alts "Synonyms" >}}
+{{<slash name="sprint" key0="options" val0="till next 5" >}}
+{{<slash name="sprint" key0="options" val0="until the next 5 minute mark" >}}
+{{</alts>}}
+
+Ends at the next 5-minute mark: :00, :05, :10 and so on. The marks are counted from the start of each hour, so `until next 7` ends at the next of :00, :07, :14 and so on up to :56, and then :00 again. At 10:58, `until next 7` ends at 11:00.
+
+`until next quarter` is the same as `until next 15`, and `until next half` is the same as `until next 30`. Any number from 1 to 60 works. A bigger number is refused:
+
+{{< reply >}}
+Sorry, I couldn't read `next 90` after `until`.
+{{< /reply >}}
+
+The next mark can be very close. Typed at 10:07, `until next 5` starts at 10:08 and ends at 10:10, a 2-minute sprint. To skip a mark that's too close, add `for at least`: `until next 5 for at least 10` typed at 10:07 ends at 10:20.
+
 ### for at least, for at most
 
 {{<tag-duration>}} {{<tag-minutes>}}
@@ -158,11 +178,12 @@ Several marks are mostly useful in a channel's default sprint. A default like th
 {{<slash name="sprint" key0="options" val0="until :00/30 for at least 10" >}}
 {{<alts "Synonyms" >}}
 {{<slash name="sprint" key0="options" val0="until :00/30 at least 10" >}}
+{{<slash name="sprint" key0="options" val0="until :00/30 and at least 10" >}}
 {{<slash name="sprint" key0="options" val0="until :00/30 no shorter than 10" >}}
 {{<slash name="sprint" key0="options" val0="until :00/30 for no less than 10" >}}
 {{</alts>}}
 
-With `until` marks, `for at least 10` makes the sprint at least 10 minutes long. This example ends at the next :00 or :30, but if that mark is less than 10 minutes away, it ends at the mark after it.
+With `until` marks, `for at least 10` makes the sprint at least 10 minutes long. This example ends at the next :00 or :30, but if that mark is less than 10 minutes away, it ends at the mark after it. `and at least 10` is another way to write `for at least 10`, as in `until next 5 and at least 10`.
 
 {{<slash name="sprint" key0="options" val0="until :00/30 for at least 10 for at most 35" >}}
 {{<alts "Synonyms" >}}
@@ -574,25 +595,74 @@ Writing and word counts are all finished by :30.
 
 These options work on a single sprint and in a chain. [Chain timing]({{< relref "chain-timing" >}}) shows them in diagrams.
 
-## late
+## deadline and late {#late}
 
 {{<tag-late>}} {{<tag-minutes>}}
 
-{{<slash name="sprint" key0="options" val0="late 20" >}}
+After the scoreboard is posted, sprinters can still change their word count with {{<slashembed name="late" >}} until late edits close. Two options decide when late edits close:
+
+- `deadline` counts from time's up, when the writing ends.
+- `late` counts from when word counts are due, at the end of the [`endtime`](#endtime).
+
+When a sprint has both, late edits close at whichever time is later. Sprinto's default is `deadline 10 late 5`: late edits close 10 minutes after time's up, or 5 minutes after word counts are due, whichever is later.
+
+{{<slash name="sprint" key0="options" val0="deadline 20" >}}
+
+Late edits close 20 minutes after time's up. `deadline` has no other spellings.
+
+{{<slash name="sprint" key0="options" val0="late 5" >}}
 {{<alts "More synonyms" >}}
-{{<slash name="sprint" key0="options" val0="latetime 20" >}}
-{{<slash name="sprint" key0="options" val0="late window 20" >}}
-{{<slash name="sprint" key0="options" val0="late time 20" >}}
-{{<atsprinto "sprint late 20" >}}
+{{<slash name="sprint" key0="options" val0="latetime 5" >}}
+{{<slash name="sprint" key0="options" val0="late time 5" >}}
+{{<slash name="sprint" key0="options" val0="latewindow 5" >}}
+{{<slash name="sprint" key0="options" val0="late window 5" >}}
+{{<slash name="sprint" key0="options" val0="grace late 5" >}}
+{{<atsprinto "sprint late 5" >}}
 {{</alts>}}
 
-After the scoreboard is posted, sprinters can still change their word count with {{<slashembed name="late" >}} until the late window closes. The late window is 10 minutes by default, counted from when writing time ends, not from when the scoreboard is posted. `late 20` makes it 20 minutes. The longest late window is 1 hour.
+Late edits close 5 minutes after word counts are due.
 
-A `late` of more than an hour is refused: "Sorry, 90 minutes is too long to keep word counts open after the sprint. The maximum is 60 minutes."
+If you set `deadline` or `late`, your setting replaces both of Sprinto's defaults, and the option you didn't set is off. So with `late 5` on its own, late edits close 5 minutes after word counts are due, and the default `deadline 10` doesn't apply.
 
+Examples for a 20-minute sprint:
+
+| You type | Late edits close |
+| --- | --- |
+| `20 end 3` | 10 minutes after time's up. The default `deadline 10` is later than 3 + 5 = 8 minutes. |
+| `20 end 8` | 13 minutes after time's up. 8 + 5 = 13 minutes is later than the default `deadline 10`. |
+| `20 end 3 deadline 20` | 20 minutes after time's up |
+| `20 end 3 late 5` | 8 minutes after time's up (3 + 5). `deadline` is off. |
+| `20 end 3 deadline 5 late 10` | 13 minutes after time's up. 3 + 10 = 13 minutes is later than `deadline 5`. |
+| `20 late 0` | Late edits are off. |
+
+Channel and server defaults follow the same rule. A `deadline` or `late` typed in your sprint command replaces both of the default's values: if the server's default sprint has `deadline 20` and you type `late 0`, late edits are off for your sprint. In the same way, a channel default that sets either option replaces both of the server default's values.
+
+{{<slash name="sprint" key0="options" val0="deadline 0" >}}
+{{<alts "Synonyms" >}}
+{{<slash name="sprint" key0="options" val0="deadline none" >}}
+{{<slash name="sprint" key0="options" val0="deadline off" >}}
+{{<slash name="sprint" key0="options" val0="late 0" >}}
 {{<slash name="sprint" key0="options" val0="late none" >}}
+{{<slash name="sprint" key0="options" val0="late off" >}}
+{{</alts>}}
 
-Turn off late changes for this sprint: the scoreboard is final as soon as it's posted. `late 0` and `late off` also work. A channel's default sprint can include `late none`, and a `late` typed in the sprint command replaces it.
+Turn off late edits for this sprint: the scoreboard is final as soon as it's posted.
+
+`deadline` and `late` can each be up to 60 minutes, and `please` doesn't raise the limit. A longer `deadline` or `late` is refused:
+
+{{< reply >}}
+Sorry, a `deadline` of 90 minutes is too long. The maximum is 60 minutes after time's up.
+{{< /reply >}}
+
+{{< reply >}}
+Sorry, a `late` of 90 minutes is too long. The maximum is 60 minutes after word counts are due.
+{{< /reply >}}
+
+If another sprint starts in the same channel, late edits for the earlier sprint close 1 minute before the new sprint's writing ends, if that's earlier than their usual time.
+
+In a [chain](#chains), the last round's `deadline` and `late` apply to every round, and `late` counts from the end of the longest `endtime` of any round. For example, in `for 10 end 8 then for 10 end 2 late 2`, late edits for each round close 10 minutes (8 + 2) after that round's time's up, or 1 minute before the next round's writing ends, if that's earlier.
+
+To see when late edits close for a sprint, use [`explain`](#explain). Its **Late edits** line shows, for example, "allowed until **10 min** after time's up or **5 min** after word counts are due, whichever is later".
 
 ## join
 
@@ -621,6 +691,10 @@ To join with your last word count, end the command with `/same` or `/s`:
 This works on a repeated sprint too:
 
 {{<slash name="sprint" key0="options" val0="again /join same" >}}
+
+To join with a [to-do]({{<relref "todos" >}}), end the command with `/join todo` and the to-do:
+
+{{<slash name="sprint" key0="options" val0="15 /join todo art" >}}
 
 ## Sprint flags
 
@@ -855,7 +929,7 @@ The channel's or server's longest sprint still applies.
 
 ### Clock times in a default
 
-- A default that ends on minute marks, such as `until :00/30`, must include `for at least`. The marks must be close enough together that one always falls between `for at least` and `for at most`, or the longest sprint allowed if there's no `for at most`.
+- A default that ends on minute marks, such as `until :00/30` or `until next 5`, must include `for at least`. The marks must be close enough together that one always falls between `for at least` and `for at most`, or the longest sprint allowed if there's no `for at most`.
 - The start marks in a default must be no more than 50 minutes apart: `at :00/30` works as a default, but `at :30` on its own doesn't.
 - A time of day, such as `at 14:30`, can't be a default. Minute marks can.
 - Defaults read minute marks in UTC. See [Time zones](#time-zones).
@@ -923,7 +997,7 @@ Sprinto refuses some commands, and `please` raises a few of the limits.
 | Sprint length | 30 seconds to 1 hour | up to 2 hours |
 | How far ahead a sprint can start | 1 hour (50 minutes for a clock mark like `at :30`, a time of day, or `in next`) | 90 minutes, or 2 hours for a {{<role "@Sprint MC">}} |
 | endtime | 30 seconds to 30 minutes | up to 1 hour for a {{<role "@Sprint MC">}} |
-| Late window (`late`) | up to 1 hour; `late 0` turns it off | same |
+| Late edits (`deadline`, `late`) | up to 1 hour each; `deadline 0` or `late 0` turns late edits off | same |
 | Break between chained rounds | up to 1 hour | up to 2 hours |
 | Chimes per sprint | 5, at least a minute apart | same |
 | Rounds in a chain | 8 | same |
@@ -945,7 +1019,7 @@ Other refusals:
 - endtime: "Sorry, that's too short for final word counts. The minimum is 30 seconds." or "Sorry, that's too long to wait for final word counts. The maximum is 30 minutes."
 - Rounds in a chain: "Sorry, that's too many sprints in a row. I can chain up to 8 at once."
 
-A break over the limit is refused, with a button that runs the suggested command: "Sorry, a break of 90 minutes is too long. The longest break between rounds is 60 minutes. Adding `please` raises the limit a little. Try `for 5 x2 break 90 please`." A channel or server default with a break or late window over the limit is cut to the limit.
+A break over the limit is refused, with a button that runs the suggested command: "Sorry, a break of 90 minutes is too long. The longest break between rounds is 60 minutes. Adding `please` raises the limit a little. Try `for 5 x2 break 90 please`." A channel or server default with a break over the limit is cut to the limit, and a `deadline` or `late` over 60 minutes in a default is cut to 60 minutes.
 
 <!-- | `delay <minutes>` | (removed) Delay the opening of the sprint by this many minutes. I've effectively removed this feature as it didn't seem useful. I can enable it on your server if you really want but you'll have to let me know why you want it). If your start time is too far into the future, part of the time will be converted into a delay. | -->
 <!-- | `help` | Gives you a link to this wiki page | -->
@@ -977,6 +1051,8 @@ Sorry, Sprinto can't adjust for Adelaidians and other half-hour or quarter-hour 
 - [Chain sprints]({{<relref "chains" >}}): several sprints in a row from one command
 - [Chain timing]({{<relref "chain-timing" >}}): how the time in each round of a chain is divided
 - [During the sprint]({{<relref "words" >}}) — join, leave, cancel, and setting your word count — commands to use once the sprint has started
+- [To-dos]({{<relref "todos" >}}): join a sprint with something you're doing that isn't a word count
+- [Projects]({{<relref "projects" >}}): a running total for each project, and project codes for your sprint counts
 - [Sprint (admin)]({{<relref "admin-sprint" >}}) — the few sprint options and commands only available to Sprint MCs and admins
 - [Sprint channels]({{<relref "whitelist" >}}) — choose which channels sprints can run in
 - [Ping me]({{<relref "pingme" >}}) — who gets @mentioned at sprint start, and how admins set a role to always be pinged

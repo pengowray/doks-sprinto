@@ -1,0 +1,5 @@
+{{- /* A to-do's checkbox as Sprinto posts it in Discord. Usage: {{<todobox done>}}; one of done, some, underway, not. */ -}}
+{{- $alts := dict "done" "Done" "some" "Got somewhere" "underway" "No answer yet" "not" "Not this time" -}}
+{{- $state := .Get 0 | default "underway" -}}
+<img class="tag-emote" src="/images/emotes/todo-{{ $state }}.png" alt="[{{ index $alts $state }}]" title="{{ index $alts $state }}" width="16" height="16">
+{{- /* keep the image inline with the text that follows */ -}}

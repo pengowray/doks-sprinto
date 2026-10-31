@@ -145,7 +145,7 @@ When round 2 starts, the break message is edited to one line: "**Round 2 of 3** 
 
 Sprinto posts the break message only when at least 30 seconds of the break are left before the join invitation. A `pomo` round's break is 1 minute, so the join invitation is posted as soon as the break starts, and there's no break message unless everyone reports early.
 
-After a round's scoreboard posts, you can still correct your count for that round with {{<slashembed name="late" >}}, until 10 minutes after that round's time's up, even while the next round runs. If the next round's time's up comes before those 10 minutes are over, you can correct your count only until just before the next round's time's up.
+After a round's scoreboard posts, you can still correct your count for that round with {{<slashembed name="late" >}} until late edits close, even while the next round runs. By default, late edits close 10 minutes after that round's time's up, or 5 minutes after word counts are due, whichever is later. In a chain, the 5 minutes count from the end of the longest time for word counts of any round. If the next round's time's up comes first, you can correct your count only until just before the next round's time's up. To change when late edits close, see [deadline and late]({{<relref "sprint" >}}#late).
 
 ## Stay in for the next round
 

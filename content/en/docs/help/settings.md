@@ -86,6 +86,7 @@ The first column gives each setting's name as the panel shows it. Use the text k
 | **Auto pings** | `auto-pings` | On (shown as **3**) | Sign up everyone who joins a sprint to be pinged at the start of the next 3 sprints in the channel. With it off, sprinters sign up with {{<slashembed name="pingme">}}. Ping roles are pinged either way. See [Ping me]({{<relref "pingme" >}}). |
 | **Listen to Carl-bot** | `carl` | Off | Let a feeder bot such as Carl-bot start sprints here. Sprinto ignores other bots unless this is on. See [Carl-bot x Sprinto]({{<relref "carlbot" >}}). |
 | **Shuffled leaderboard** | `shuffle-leaderboard` | Off | List the scoreboard in a random order with no rank numbers. Word counts are still shown, and pets are listed last. This takes the edge off the competition and lets sprinters work at their own pace. |
+| **Show to-do text** | `show-todo-text` | On | Show the words of each writer's [to-dos]({{<relref "todos" >}}) on the join messages and the scoreboard. With it off, the room sees only how many to-dos each writer has, such as "2 to-dos". Replies that only the writer sees, such as {{<slashembed name="task-progress" >}}, still show the words. |
 | **Tidy sprints (autodelete joins & word counts)** | `tidy-sprints` | Off | Delete Sprinto's own join and word-count confirmations 45 seconds after they're posted, so a busy sprint doesn't fill the channel with them. Only Sprinto's confirmations are deleted, never anything a person typed. |
 | **Longest sprint allowed** | `max-sprint` | 2 hours | The longest sprint anyone can start here. You can set it anywhere from 15 minutes to 2 hours. Longer sprints are refused, even with `please`. A channel's setting can't be higher than the server's. To change it, click its button and type a number of minutes, or a length such as `1.5 hours`. Leave the box blank to use the server's setting. |
 
@@ -184,7 +185,7 @@ A default can include most of what you can type after {{<slashembed name="sprint
 
 * **Gap between chain rounds:** `20 gap 10` starts each new round 10 minutes after the previous round's writing time ends. The 10 minutes include the time for word counts. `20 break 7` gives a 7-minute break after the word counts are in. Setting `gap` replaces any `break`, and setting `break` replaces any `gap`. On a sprint without rounds, `gap` and `break` have no effect. Sprinto writes a saved gap back as `next`, for example `next 10`. See [Chain sprints]({{<relref "chains" >}}).
 * **Clock times:** a default needs more than one time, so `at :00/:30` works and `at :30` doesn't. A default with `until` also needs `for at least`, which sets the shortest sprint: `until :00/:30 for at least 10`.
-* **Limits:** a default with a break longer than 1 hour, or a `late` window longer than 60 minutes, is refused.
+* **Limits:** a default with a break longer than 1 hour, or a `deadline` or `late` longer than 60 minutes, is refused.
 
 ## Emoji theme
 

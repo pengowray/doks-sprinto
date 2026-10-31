@@ -46,9 +46,9 @@ You can join a sprint at any time: during the join window, while people are writ
 
 ## Is there a way to keep a running scoreboard, set goals, or track progress over multiple sprints?
 
-No, sorry. Keeping track of sprints is high on my to-do list and I'd like to add these sorts of features eventually (soon!).
+Yes, now there is. [Projects]({{<relref "projects" >}}) keeps a running total for each of your projects and its parts, and you can set goals. Set it up at [app.sprintobot.com](https://app.sprintobot.com) (sign in with Discord), or on the Projects screen of the Focus Lounge ({{<slashembed name="lounge" >}}). To record a sprint's count for a project, add its project code when you join, such as `/join 1000 #moby.ch2`.
 
-Each scoreboard can show a total for the room: "Combined word count: 1,234 words over 15 minutes." appears when 3 or more people wrote. A chain's last scoreboard adds a total for the whole chain, for example "Whole chain: 3,250 words over 75 minutes." There's no running total for each person across sprints.
+Each scoreboard can show a total for the room: "Combined word count: 1,234 words over 15 minutes." appears when 3 or more people wrote. A chain's last scoreboard adds a total for the whole chain, for example "Whole chain: 3,250 words over 75 minutes." For your own running total across sprints, use Projects.
 
 ## How about back-to-back sprints? (also called chain wars or word crawls)
 
@@ -102,9 +102,11 @@ This issue has been reduced somewhat since Discord introduced chat replies, and 
 
 ## Would it be possible that the WPM stat would actually be counted for the duration a participant has been in the sprint?
 
-> TL;DR: No, it would complicate the user experience too much and sprinters would no longer feel like they were participating in the same sprint.
+> TL;DR: Mostly no. On the Discord scoreboard it would complicate the user experience too much, and sprinters would no longer feel like they were participating in the same sprint. In the Focus Lounge, you can hover over a late joiner's speed to see their speed over the time they were in the sprint.
 
-The scoreboard's WPM is your words divided by the length of the whole sprint, even if you joined late.
+The Discord scoreboard's WPM is your words divided by the length of the whole sprint, even if you joined late.
+
+On the Focus Lounge's finished scoreboard, hover over the speed of someone who joined after the writing started to see their speed over the time they were in the sprint, for example "Joined for 5m 20s of 20m: 152 wpm".
 
 I've considered making it work as suggested, and it seems like it would make sense, especially for very long sprints, but it gets complicated and messy when you think it through. For example, what happens when someone forgets to join until later in a sprint? Or if a sprinter wants to leave half way and doesn't want the second half of the sprint counted? So Sprinto would need special commands for users to adjust how long they were present (and Sprinto would also have to teach sprinters how to use these commands) for a correct WPM.
 
@@ -112,7 +114,7 @@ It also means not everyone's WPM has the same basis, so it's less of a level pla
 
 It also would make the scoreboard less intuitive to look at if it had more complex WPM calculations. To give the full information needed for the new WPMs to be easily understood, the scoreboard would need to also include the minutes and seconds each sprinter was joined for, or include both WPM calculations, but this becomes very messy, and the scoreboard would have to explain why it has two WPMs for each user and it would stop being fun any more.
 
-Perhaps in future, the duration-adjusted WPM could be told to participants each time they give a word count, and they could do this multiple times during the sprint. This could happen while leaving the full-sprint WPM on the scoreboard. This still seems to add more complication than it's worth though, but let me know if you'd really like to see this feature added.
+Perhaps in future, the duration-adjusted WPM could also be told to participants in Discord each time they give a word count. This still seems to add more complication than it's worth though, but let me know if you'd really like to see this feature added.
 
 Similar issues arise for attempting to end a sprint early if all sprinters finalize (`/final`) before the time's up. There might be some special use case for this, but it's highly fraught with potential issues for little payoff. When everyone has used `/final`, the writing still runs until time's up, and the results are posted about 12 seconds later.
 

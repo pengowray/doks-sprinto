@@ -51,6 +51,8 @@ Eight images show old Discord or bot UI. The prose is written to stand without t
 
 ## Built on the bot's `main` after v1.64 (added 2026-09-29)
 
+**Done: all of these shipped in v1.66 (live 2026-10-31), so every passage below stays.** The list is kept for reference only. `late` passages were rewritten on 2026-11-01 for `deadline` and `late`; see "Ahead of live" below.
+
 These page passages describe behaviour that is on `main` but not in v1.64. Keep them if the release includes it; otherwise cut or reword them. The quoted start of each passage finds it.
 
 - [ ] `docs/help/admin.md`
@@ -110,14 +112,24 @@ These page passages describe behaviour that is on `main` but not in v1.64. Keep 
 
 ## Later pass (Focus Lounge, to-do, projects, scheduling)
 
+2026-11-01: to-dos and Projects now have their own pages (`docs/sprinting/todos.md`, `docs/sprinting/projects.md`), and both are open to everyone on the live bot. `/settings roles` is live too (since v1.66), so the removed roles paragraphs below can come back. Scheduling, events, MC shifts and the Sprint Planner's longer limits are still a closed beta: keep them off the site.
+
 - [ ] `docs/help/activesprinter.md`: /settings roles can pick the Sprint MC and Sprint Admin roles (main only)
 - [ ] `docs/help/admin.md`: /settings roles can pick the Sprint MC and Sprint Admin roles (main only)
 - [ ] `docs/help/settings.md`: /settings roles can pick the Sprint MC and Sprint Admin roles (main only)
-- [ ] `docs/sprinting/words.md`: task sprints (closed beta)
+- [x] `docs/sprinting/words.md`: task sprints (closed beta) (2026-11-01: covered by the new To-dos page)
 - [ ] `docs/start/setup.md`: /settings roles can pick the Sprint MC and Sprint Admin roles (main only)
 - [ ] `docs/help/curious.md`: choosing the Sprint MC and Sprint Admin roles in `/settings roles` (1 paragraph(s) removed)
 - [ ] `docs/sprinting/admin-sprint.md`: choosing the Sprint MC and Sprint Admin roles in `/settings roles` (2 paragraph(s) removed)
 - [ ] `docs/whats-new.md`: choosing the Sprint MC and Sprint Admin roles in `/settings roles` (1 paragraph(s) removed)
+
+## Ahead of live: `deadline` and `late` (added 2026-11-01)
+
+The bot's `main` changed `late` on 2026-11-01 (commit c53d3680), after v1.69. **Don't publish these pages until a release with that commit is live.** Until then the live bot still reads `late 20` as "20 minutes after time's up" and has no `deadline`.
+
+- `deadline N` closes late edits N minutes after time's up (the old `late N`). `late N` now counts from when word counts are due. Default `deadline 10 late 5`, the later one wins.
+- Pages that describe it: `docs/sprinting/sprint.md` ("deadline and late", the combined example under "for", the Limits table and the note under it), `docs/sprinting/words.md` ("I forgot to report"), `docs/sprinting/basics.md` ("If you forget to report"), `docs/sprinting/chains.md` (late edits per round), `docs/start/setup.md` (built-in default and the panel mock-up), `docs/help/settings.md` (limits bullet), `docs/whats-new.md` (late-edit entries and `/settings sprint-defaults`).
+- Everything else added on 2026-11-01 (To-dos, Projects and project codes, `until next N`, the bare-number rule, the minus sign, a count after `/final`, the FAQ's Projects answer and the Focus Lounge WPM hover) is live in v1.69.
 
 ## Settled 2026-09-30
 

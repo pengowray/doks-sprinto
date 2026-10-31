@@ -24,6 +24,8 @@ Sprinto runs writing sprints in Discord: everyone writes for a set time, then re
 - [Chain timing]({{<relref "chain-timing" >}}): how the rounds, word-count windows and breaks of a chain are timed
 - [Random sprint lengths]({{<relref "random" >}}): `hel`, `random`, dice and wheels that pick a sprint length for you
 - [During the sprint]({{<relref "words" >}}): join, leave, cancel, and setting your word count
+- [To-dos]({{<relref "todos" >}}): join a sprint with something you're doing that isn't a word count, and say how it went
+- [Projects]({{<relref "projects" >}}): a running total for each project and part at [app.sprintobot.com](https://app.sprintobot.com), and project codes for your sprint counts
 - [Pets]({{<relref "emojipet" >}}): your pet collection and the {{<slashembed name="pets">}} panel
 - [Emoji Pets TOS]({{<relref "emojipet-tos" >}}): the terms of service for pets
 - [Ping me]({{<relref "pingme" >}}): controlling mentions for the next sprint

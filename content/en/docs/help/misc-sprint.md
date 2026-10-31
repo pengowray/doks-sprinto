@@ -45,7 +45,7 @@ Sprinto answers `Word count updated: 1,200 words (200 new). Marked done.`
 
 If you haven't joined, `/final 1200` joins you with a starting count of 1,200 words and 0 new words, and marks you done. To get credit for words you wrote, see [If you forgot to join]({{<relref "words" >}}#if-you-forgot-to-join).
 
-You can still change your word count after {{<slashembed name="final" >}}. `/final` only tells Sprinto not to wait for you once everyone else's counts are in.
+You can still change your word count after {{<slashembed name="final" >}}. `/final` only tells Sprinto not to wait for you once everyone else's counts are in. A plain word count after `/final`, such as {{<slashembed name="words" key0="count" val0="1300" >}}, takes the final back: you're no longer marked done, and Sprinto waits for your count again. A [`tare`](#tare) does the same.
 
 ### who
 

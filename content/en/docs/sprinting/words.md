@@ -3,6 +3,7 @@ title : "During the sprint"
 description: "Join a sprint, give your word count, fix a count after the scoreboard, and cancel a sprint."
 lead: "How to join a sprint, give your word count, and cancel a sprint, and what Sprinto's sprint messages mean."
 url: "docs/during-the-sprint"
+weight: 30
 ---
 
 Most sprints need only two commands:
@@ -33,6 +34,8 @@ Sprinto replies `You have joined with 10,000 starting words.`, or `You have rejo
 
 As you type in the `/join` box, Sprinto suggests `0` and the count you finished on last time.
 
+To join with something you're doing that isn't a word count, such as {{<slashembed name="join" key0="word-count" val0="todo washing up" >}}, see [To-dos]({{<relref "todos" >}}). To record your count for a project in Projects, add its project code, such as {{<slashembed name="join" key0="word-count" val0="1000 #moby.ch2" >}}: see [Projects]({{<relref "projects" >}}).
+
 {{<slash name="same" >}}
 {{<alts>}}
 {{<slash name="join" key0="word-count" val0="same" >}}
@@ -51,7 +54,7 @@ In any command that takes a word count, these words mean your last word count: `
 
 If you're already in the sprint, `/same` gives a word count: it sets your total to your last word count, the same as typing that number into {{<slashembed name="words">}}. If that total means more new words than the sprint has had time for, Sprinto asks which you meant (see [When Sprinto asks about a count](#when-sprinto-asks-about-a-count)). An adjustment is added to your current count in this sprint, so `/same +300` does the same as {{<slashembed name="words" key0="count" val0="+300" >}}.
 
-`/same` is only about word counts. To repeat the last sprint, use `/sprint again` or `/sprint same`: see [Sprint (all options)]({{<relref "sprint" >}}). A `/same` at the end of a sprint command, such as `/sprint 20 /same`, starts the sprint and joins you with your last word count.
+`/same` is only about word counts. To bring back the to-dos you didn't finish in your last sprint as well, use {{<slashembed name="same" key0="adjustment" val0="todos" >}}: see [Bring back unfinished to-dos]({{<relref "todos" >}}#bring-back-unfinished-to-dos). To repeat the last sprint, use `/sprint again` or `/sprint same`: see [Sprint (all options)]({{<relref "sprint" >}}). A `/same` at the end of a sprint command, such as `/sprint 20 /same`, starts the sprint and joins you with your last word count.
 
 You can join after time's up. The reply says how long is left for word counts:
 
@@ -183,17 +186,21 @@ Sprinto doesn't correct words of 3 letters or fewer, or a typo in the first lett
 {{<atsprinto "latewc 10150" >}}
 {{</alts>}}
 
-For 10 minutes after time's up (the late window), you can add or fix your word count with {{<slashembed name="late">}}. Sprinto updates the posted scoreboard.
+Until late edits close, you can add or fix your word count with {{<slashembed name="late">}}, and Sprinto updates the posted scoreboard. By default, late edits close 10 minutes after time's up, or 5 minutes after word counts are due, whichever is later. The time between time's up and the close is the late window.
 
 `/late` takes the same kinds of count as {{<slashembed name="words">}}, such as {{<slashembed name="late" key0="count" val0="+250" >}} or {{<slashembed name="late" key0="count" val0="300 new" >}}.
 
 If you use `/words` or `/same` just after a sprint ends, and you were in the sprint but hadn't given a count, Sprinto replies with a button that gives your count with `/late`.
 
-If another sprint starts in the same channel, the late window closes at whichever comes first: the late window's usual end, or 1 minute before the new sprint's writing time ends. In a [chain]({{<relref "chains" >}}), each round has its own late window: while the previous round's late window is open, {{<slashembed name="late">}} updates the previous round's scoreboard, and {{<slashembed name="words">}} gives your count for the round you're in.
+If another sprint starts in the same channel, late edits close at whichever comes first: their usual time, or 1 minute before the new sprint's writing time ends. In a [chain]({{<relref "chains" >}}), each round has its own late window: while the previous round's late window is open, {{<slashembed name="late">}} updates the previous round's scoreboard, and {{<slashembed name="words">}} gives your count for the round you're in.
 
-To change the late window, add `late 20` (20 minutes) or `late none` (no late window) to the sprint command, or to the channel's default sprint. `late 0` does the same as `late none`. The late window can be up to 60 minutes. See [Sprint (all options)]({{<relref "sprint" >}}).
+To change when late edits close, add `deadline` or `late` to the sprint command, or to the channel's default sprint. `deadline 20` closes late edits 20 minutes after time's up, and `late 5` closes them 5 minutes after word counts are due. `deadline 0` or `late none` turns late edits off. Each can be up to 60 minutes. See [deadline and late]({{<relref "sprint" >}}#late).
 
-A sprint command with a late window over 60 minutes is refused: `Sorry, 90 minutes is too long to keep word counts open after the sprint. The maximum is 60 minutes.`
+A sprint command with a `deadline` or `late` over 60 minutes is refused:
+
+{{< reply >}}
+Sorry, a `deadline` of 90 minutes is too long. The maximum is 60 minutes after time's up.
+{{< /reply >}}
 
 ## Cancel
 
@@ -372,6 +379,7 @@ For how to read the scoreboard, see [Sprint (basics)]({{<relref "basics" >}}).
 Notes:
 
 - With the screen-reader emoji theme, the title is `🏆 **Congrats everyone**`.
+- To-dos are shown after the word count, such as "**640 words** (32 wpm) · {{<todobox done>}} Outline". See [To-dos]({{<relref "todos" >}}#on-the-scoreboard).
 - Word counts are self-reported, on the honour system.
 - It's all about the writing, writing with others to keep yourself accountable, and challenging yourself.
 - An admin can turn on the `shuffle-leaderboard` setting, which lists the scoreboard in a random order with no rank numbers. See [Settings (admin)]({{<relref "settings" >}}).
@@ -453,5 +461,7 @@ Give your suggestions and improvement ideas. A copy is posted anonymously on the
 - [Overview of Help]({{<relref "overview" >}})
 - [Sprint (basics)]({{<relref "basics" >}}) — common ways to use `/sprint`
 - [Sprint (all options)]({{<relref "sprint" >}}) — complete sprint options guide
+- [To-dos]({{<relref "todos" >}}): join a sprint with something you're doing that isn't a word count
+- [Projects]({{<relref "projects" >}}): a running total for each project, and project codes for your sprint counts
 - [Settings (admin)]({{<relref "settings" >}}) — Sprint channel settings
 - [Less used]({{<relref "misc-sprint" >}}) — less-used commands related to sprints

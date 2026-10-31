@@ -106,7 +106,7 @@ You still appear on the scoreboard, with 0 words. To add your count after the sc
 
 {{<slash name="late" key0="count" val0="442" >}}
 
-Sprinto edits the posted scoreboard to show your count. By default, `/late` works for 10 minutes after writing time ends. After that, the scoreboard can't be changed.
+Sprinto edits the posted scoreboard to show your count. By default, `/late` works until 10 minutes after writing time ends, or 5 minutes after the time for word counts ends, whichever is later. After that, the scoreboard can't be changed.
 
 ## Other ways to start a sprint
 

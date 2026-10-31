@@ -13,6 +13,7 @@ keywords: ["what's new", "changelog", "release notes", "rewrite"]
 - You can report or fix a word count after the scoreboard posts.
 - Setup is one command, {{<slashembed name="settings" >}}.
 - Pets are a collection now, managed with {{<slashembed name="pets" >}}.
+- You can join a sprint with a [to-do]({{<relref "todos" >}}), and keep a running total for each book in [Projects]({{<relref "projects" >}}).
 
 {{<slashembed name="cancel" >}} starts a vote when other people are in the sprint.
 
@@ -24,11 +25,11 @@ The defaults haven't changed: a 15-minute sprint, a 1-minute join window, and 3 
 
 ## Word counts
 
-**You can report or fix a word count after the scoreboard posts.** For 10 minutes after time's up, {{<slashembed name="late" key0="count" val0="442" >}} adds your word count or corrects it, and Sprinto edits the scoreboard. The next sprint can start while this late window is still open.
+**You can report or fix a word count after the scoreboard posts.** Until late edits close, {{<slashembed name="late" key0="count" val0="442" >}} adds your word count or corrects it, and Sprinto edits the scoreboard. By default, late edits close 10 minutes after time's up, or 5 minutes after word counts are due, whichever is later. The next sprint can start while late edits are still open.
 
-**The person starting a sprint can change the late window.** `late 20` makes the late window 20 minutes long. The late window can be up to 60 minutes. `late none` turns the late window off. To change the late window for every sprint in a channel, add the `late` option to the channel's default sprint.
+**The person starting a sprint can change when late edits close.** `deadline 20` closes late edits 20 minutes after time's up, and `late 5` closes them 5 minutes after word counts are due. With both, the later time applies. Each can be up to 60 minutes. `deadline 0` or `late none` turns late edits off. To change this for every sprint in a channel, add `deadline` or `late` to the channel's default sprint. Channel and server defaults saved with `late` now say `deadline`, and they work as before.
 
-Asking for a late window over 60 minutes, such as `late 99`, is refused, and the reply names the maximum.
+Asking for a `deadline` or `late` over 60 minutes, such as `deadline 99`, is refused, and the reply names the maximum.
 
 **`tare` is back.** {{<atsprintoembed "tare 1000" >}} sets your starting count to 1,000 words and keeps your total, so the words you wrote this sprint are counted from 1,000. `tare +50` moves your starting count up 50 words, and `tare -10` moves it down 10 words. Use `tare` when the starting count you joined with was wrong; `/words` changes only your total. `tare` last worked in November 2019.
 
@@ -42,7 +43,19 @@ Asking for a late window over 60 minutes, such as `late 99`, is refused, and the
 
 **You still get time to retry after an error.** If your first word count gets an error reply, the time to try again is given back to you.
 
+**A real minus sign (−) works the same as `-`** in word counts, `tare`, `roll`, `pingme` and sprint options.
+
+**A plain word count or `tare` after `/final` takes the final back.** You're no longer marked done, and Sprinto waits for your count again.
+
 See [During the sprint]({{<relref "words" >}}) for how word counts work.
+
+## To-dos and Projects
+
+**Join a sprint with a to-do: something you're doing that isn't a word count.** {{<slashembed name="join" key0="word-count" val0="todo washing up" >}} joins the sprint with a to-do, and the scoreboard shows it after your word count. You can have up to 5 to-dos in a sprint. When time's up, say how it went with {{<slashembed name="task-progress" >}}. {{<slashembed name="same" key0="adjustment" val0="todos" >}} brings back the to-dos you didn't finish last time. See [To-dos]({{<relref "todos" >}}).
+
+**Projects keeps a running total for each of your projects and its parts**, such as the chapters of a book. Set up your projects at [app.sprintobot.com](https://app.sprintobot.com) (sign in with Discord), or on the Projects screen of the Focus Lounge ({{<slashembed name="lounge" >}}).
+
+**Project codes record a sprint's count for a project.** Each project, part and task has a code, such as `#moby.ch2`. {{<slashembed name="join" key0="word-count" val0="1000 #moby.ch2" >}} joins the sprint with your count for Chapter 2. When no sprint is running, `/words 2300 #moby.ch2` sets Chapter 2's count in Projects, and `/words #moby.ch2` shows it. See [Projects]({{<relref "projects" >}}).
 
 ## Sprint commands
 
@@ -124,6 +137,8 @@ See [Chain sprints]({{<relref "chains" >}}) for more, and [Chain timing]({{<relr
 
 **You can say the mark in words**: `next 5 minute mark`, `at the next 5 minute mark`, `in the next 5 minutes`, `next quarter`, `next half` and `until the next hour` all work.
 
+**`until next 5` ends at the next 5-minute mark.** Any number from 1 to 60 works, and the marks are counted from the start of each hour: `until next 7` ends at the next of :00, :07, :14 and so on up to :56. `until next quarter` and `until next half` work too. Add `for at least 10`, or `and at least 10`, to skip a mark that's less than 10 minutes away.
+
 **`for the next 30` starts now and ends in 30 minutes.** Any wait comes out of the 30 minutes: `for the next 30 in at least 3` waits 3 minutes, then you write for 27 minutes. The old bot refused `for the next 30`.
 
 **`on :30` means `at :30`.**
@@ -183,6 +198,8 @@ In a chime time, a minus sign counts back from the end of the sprint, and a plai
 
 **A hyphen makes a range**: `for 10-15` and `in 1-2` work, and so do the dashes that phone keyboards type.
 
+**A number on its own after an option's value starts a new option.** `in 5 10` is a 10-minute sprint that starts in 5 minutes, and `for 20 5` is a 20-minute sprint that starts in 5 minutes. A number after hours is still minutes of the same time: `in 1h 30` waits 90 minutes.
+
 **A channel default that no longer fits is skipped.** If later changes to the server's settings put a channel's default sprint out of range, Sprinto skips that default and runs an ordinary sprint. `/explain` says which part was skipped.
 
 **Undo and redo work, up to 100 steps back.**
@@ -215,7 +232,7 @@ The old bot had about ten near-identical setup commands: `setup-set-allowed-chan
 
 {{<slash name="settings sprint-channels" >}} Which channels allow sprints, using Discord's own channel picker. An empty list means sprints work anywhere, which is the default. {{<tag-admin>}} to change. The typed command `channels` adds, removes and resets sprint channels, and lists them, for example `@Sprinto channels add`.
 
-{{<slash name="settings sprint-defaults" >}} New: give this channel its own default sprint, with its length, start time, chimes and late window, so a plain {{<slashembed name="sprint" >}} runs that sprint. The default can end on a minute mark. For example, to make every sprint in the channel end on the hour or half hour, use `until :00/:30 for at least 5`. A default with an end time also needs `for at least`, which sets the shortest sprint length allowed. {{<tag-admin>}} to change.
+{{<slash name="settings sprint-defaults" >}} New: give this channel its own default sprint, with its length, start time, chimes and when late edits close, so a plain {{<slashembed name="sprint" >}} runs that sprint. The default can end on a minute mark. For example, to make every sprint in the channel end on the hour or half hour, use `until :00/:30 for at least 5`. A default with an end time also needs `for at least`, which sets the shortest sprint length allowed. {{<tag-admin>}} to change.
 
 {{<slash name="settings theme" >}} New: pick the emoji used in sprint announcements. With **Screen reader friendly**, Sprinto uses the same four named emoji every sprint, and stops shouting its headings, which is a good deal easier to listen to. {{<tag-admin>}} to change.
 
