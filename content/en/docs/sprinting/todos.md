@@ -126,7 +126,6 @@ If anyone in the sprint has a to-do, Sprinto adds a line under the time's-up mes
 Doing to-dos? Say how they went with `/todo-progress`.
 {{< /reply >}}
 
-- If you have only to-dos and no word count, Sprinto stops waiting for you once you've answered all of them after time's up.
 - You can still answer while late edits are open, and Sprinto updates the posted scoreboard.
 - After the sprint, `/todo-progress` lists your to-dos from the past day, up to 5 of them.
 
