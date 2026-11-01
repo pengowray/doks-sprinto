@@ -4,7 +4,7 @@ description: "Join a sprint with a to-do, say how it went, and see to-dos on the
 lead: "Join a sprint with something you're doing that isn't a word count, such as washing up or editing pages, and say how it went at the end."
 weight: 32
 url: "docs/todos"
-keywords: ["to-do", "todo", "doing", "task", "task-progress"]
+keywords: ["to-do", "todo", "doing", "task", "todo-progress", "task-progress"]
 ---
 
 A to-do is something you're doing in a sprint that isn't a word count, or isn't only a word count: washing up, outlining, editing ten pages. Join the sprint with it:
@@ -17,7 +17,7 @@ Sprinto replies:
 {{< mention "alex" >}} has joined, doing {{<todobox underway>}} washing up.
 {{< /reply >}}
 
-When time's up, say how it went with {{<slashembed name="task-progress" >}}. The scoreboard shows your to-dos after your word count, or on their own if you have no word count.
+When time's up, say how it went with {{<slashembed name="todo-progress" >}}. The scoreboard shows your to-dos after your word count, or on their own if you have no word count.
 
 ## Join with a to-do
 
@@ -99,14 +99,15 @@ The short form with only a number works for a to-do that already has an amount. 
 
 ## Say how it went
 
-{{<slash name="task-progress" >}}
+{{<slash name="todo-progress" >}}
 {{<alts>}}
-{{<atsprinto "task-progress" >}}
+{{<atsprinto "todo-progress" >}}
 {{<atsprinto "progress" >}}
 {{<atsprinto "taskdone" >}}
+{{<atsprinto "task-progress" >}}
 {{</alts>}}
 
-`/task-progress` lists your to-dos, and only you see it. For each to-do, pick one of three answers: **Done**, **Got somewhere** or **Not this time**. With one to-do, the list shows its name and three buttons:
+`/todo-progress` lists your to-dos, and only you see it. For each to-do, pick one of three answers: **Done**, **Got somewhere** or **Not this time**. With one to-do, the list shows its name and three buttons:
 
 {{< reply ephemeral="1" >}}
 knitting
@@ -122,12 +123,12 @@ With several to-dos, each has its own drop-down. When you answer, Sprinto replie
 If anyone in the sprint has a to-do, Sprinto adds a line under the time's-up message:
 
 {{< reply >}}
-On a task? Say how it went with `/task-progress`.
+Doing to-dos? Say how they went with `/todo-progress`.
 {{< /reply >}}
 
 - If you have only to-dos and no word count, Sprinto stops waiting for you once you've answered all of them after time's up.
 - You can still answer while late edits are open, and Sprinto updates the posted scoreboard.
-- After the sprint, `/task-progress` lists your to-dos from the past day, up to 5 of them.
+- After the sprint, `/todo-progress` lists your to-dos from the past day, up to 5 of them.
 
 If you had no to-dos, Sprinto replies with an example to add one. The example to-do changes each time:
 
@@ -199,7 +200,7 @@ In the Focus Lounge, **Use a goal** opens a list of your goals from [Projects]({
 
 {{<tag-admin>}}
 
-The **Show to-do text** setting is on by default. With it off, the room sees only how many to-dos each writer has: the scoreboard shows "{{<todobox done>}} 1 to-do, {{<todobox underway>}} 2 to-dos", and the join message says "@alex has joined, doing {{<todobox underway>}} 1 to-do." Replies that only the writer sees, such as {{<slashembed name="task-progress" >}}, still show the words.
+The **Show to-do text** setting is on by default. With it off, the room sees only how many to-dos each writer has: the scoreboard shows "{{<todobox done>}} 1 to-do, {{<todobox underway>}} 2 to-dos", and the join message says "@alex has joined, doing {{<todobox underway>}} 1 to-do." Replies that only the writer sees, such as {{<slashembed name="todo-progress" >}}, still show the words.
 
 A Sprint Admin can change it for the server or one channel in {{<slashembed name="settings server" >}} or {{<slashembed name="settings channel" >}}, on the server's settings page at [app.sprintobot.com](https://app.sprintobot.com), or by typing {{<atsprintoembed "settings todotext off" >}}. See [Settings]({{<relref "settings" >}}).
 

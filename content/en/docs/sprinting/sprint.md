@@ -1019,7 +1019,7 @@ Other refusals:
 - endtime: "Sorry, that's too short for final word counts. The minimum is 30 seconds." or "Sorry, that's too long to wait for final word counts. The maximum is 30 minutes."
 - Rounds in a chain: "Sorry, that's too many sprints in a row. I can chain up to 8 at once."
 
-A break over the limit is refused, with a button that runs the suggested command: "Sorry, a break of 90 minutes is too long. The longest break between rounds is 60 minutes. Adding `please` raises the limit a little. Try `for 5 x2 break 90 please`." A channel or server default with a break over the limit is cut to the limit, and a `deadline` or `late` over 60 minutes in a default is cut to 60 minutes.
+A break over the limit is refused, with a button that runs the suggested command: "Sorry, a break of 90 minutes is too long. The longest break between rounds is 60 minutes. Adding `please` raises the limit a little. Try `for 5 x2 break 90 please`." Sprinto refuses to save a channel or server default over these limits. A default that is already over a limit, such as one saved before the limit existed, is cut to the limit when a sprint uses it: the break to 60 minutes, and a `deadline` or `late` to 60 minutes.
 
 <!-- | `delay <minutes>` | (removed) Delay the opening of the sprint by this many minutes. I've effectively removed this feature as it didn't seem useful. I can enable it on your server if you really want but you'll have to let me know why you want it). If your start time is too far into the future, part of the time will be converted into a delay. | -->
 <!-- | `help` | Gives you a link to this wiki page | -->

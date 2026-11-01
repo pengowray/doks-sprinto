@@ -51,7 +51,7 @@ See [During the sprint]({{<relref "words" >}}) for how word counts work.
 
 ## To-dos and Projects
 
-**Join a sprint with a to-do: something you're doing that isn't a word count.** {{<slashembed name="join" key0="word-count" val0="todo washing up" >}} joins the sprint with a to-do, and the scoreboard shows it after your word count. You can have up to 5 to-dos in a sprint. When time's up, say how it went with {{<slashembed name="task-progress" >}}. {{<slashembed name="same" key0="adjustment" val0="todos" >}} brings back the to-dos you didn't finish last time. See [To-dos]({{<relref "todos" >}}).
+**Join a sprint with a to-do: something you're doing that isn't a word count.** {{<slashembed name="join" key0="word-count" val0="todo washing up" >}} joins the sprint with a to-do, and the scoreboard shows it after your word count. You can have up to 5 to-dos in a sprint. When time's up, say how it went with {{<slashembed name="todo-progress" >}}. {{<slashembed name="same" key0="adjustment" val0="todos" >}} brings back the to-dos you didn't finish last time. See [To-dos]({{<relref "todos" >}}).
 
 **Projects keeps a running total for each of your projects and its parts**, such as the chapters of a book. Set up your projects at [app.sprintobot.com](https://app.sprintobot.com) (sign in with Discord), or on the Projects screen of the Focus Lounge ({{<slashembed name="lounge" >}}).
 

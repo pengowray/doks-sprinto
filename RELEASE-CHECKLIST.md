@@ -125,10 +125,11 @@ These page passages describe behaviour that is on `main` but not in v1.64. Keep 
 
 ## Ahead of live: `deadline` and `late` (added 2026-11-01)
 
-The bot's `main` changed `late` on 2026-11-01 (commit c53d3680), after v1.69. **Don't publish these pages until a release with that commit is live.** Until then the live bot still reads `late 20` as "20 minutes after time's up" and has no `deadline`.
+The bot's `main` changed `late` on 2026-11-01 (commit c53d3680, in v1.70). **Don't publish these pages until v1.70 or later is live.** Until then the live bot still reads `late 20` as "20 minutes after time's up" and has no `deadline`.
 
 - `deadline N` closes late edits N minutes after time's up (the old `late N`). `late N` now counts from when word counts are due. Default `deadline 10 late 5`, the later one wins.
 - Pages that describe it: `docs/sprinting/sprint.md` ("deadline and late", the combined example under "for", the Limits table and the note under it), `docs/sprinting/words.md` ("I forgot to report"), `docs/sprinting/basics.md` ("If you forget to report"), `docs/sprinting/chains.md` (late edits per round), `docs/start/setup.md` (built-in default and the panel mock-up), `docs/help/settings.md` (limits bullet), `docs/whats-new.md` (late-edit entries and `/settings sprint-defaults`).
+- `/task-progress` is renamed `/todo-progress` (commit 279b7380, after v1.70), with the time's-up line "Doing to-dos? Say how they went with `/todo-progress`." Pages: `docs/sprinting/todos.md`, `docs/help/settings.md` (Show to-do text), `docs/whats-new.md`. Typed `@Sprinto task-progress` still works, but the `/task-progress` slash command goes when the bot next registers its commands. Publish after the release with the rename, or put the old name back.
 - Everything else added on 2026-11-01 (To-dos, Projects and project codes, `until next N`, the bare-number rule, the minus sign, a count after `/final`, the FAQ's Projects answer and the Focus Lounge WPM hover) is live in v1.69.
 
 ## Settled 2026-09-30
