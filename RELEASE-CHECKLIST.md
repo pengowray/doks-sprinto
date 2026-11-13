@@ -132,6 +132,13 @@ The bot's `main` changed `late` on 2026-11-01 (commit c53d3680, in v1.70). **Don
 - `/task-progress` is renamed `/todo-progress` (commit 279b7380, after v1.70), with the time's-up line "Doing to-dos? Say how they went with `/todo-progress`." Pages: `docs/sprinting/todos.md`, `docs/help/settings.md` (Show to-do text), `docs/whats-new.md`. Typed `@Sprinto task-progress` still works, but the `/task-progress` slash command goes when the bot next registers its commands. Publish after the release with the rename, or put the old name back.
 - Everything else added on 2026-11-01 (To-dos, Projects and project codes, `until next N`, the bare-number rule, the minus sign, a count after `/final`, the FAQ's Projects answer and the Focus Lounge WPM hover) is live in v1.69.
 
+## Ahead of live: `/final` in a chain (added 2026-11-13)
+
+The bot's `main` changed `/final` in chains on 2026-11-13 (commits 2aa1a41b to 2b629752, not yet in a release). **Don't publish these passages until a release with 2b629752 is live.** Until then the live bot keeps a writer who joined every round in the next round after `/final`, and `/late` in a chain says "Word count updated" without the round.
+
+- `/final` takes a writer out of the later rounds they joined, with a "Stay for …" button; `/undo` puts them back; in the break it also leaves the round about to start, and a count with it goes on the just-ended round's board.
+- Pages: `docs/sprinting/chains.md` (the `/final` section), `docs/help/misc-sprint.md` (the pointer at the end of "Final").
+
 ## Settled 2026-09-30
 
 - [x] Patreon sync is running on the live bot.
