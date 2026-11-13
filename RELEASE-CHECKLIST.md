@@ -134,7 +134,7 @@ The bot's `main` changed `late` on 2026-11-01 (commit c53d3680, in v1.70). **Don
 
 ## Ahead of live: `/final` in a chain (added 2026-11-13)
 
-The bot's `main` changed `/final` in chains on 2026-11-13 (commits 2aa1a41b to 2b629752, not yet in a release). **Don't publish these passages until a release with 2b629752 is live.** Until then the live bot keeps a writer who joined every round in the next round after `/final`, and `/late` in a chain says "Word count updated" without the round.
+The bot's `main` changed `/final` in chains on 2026-11-13 (commits 2aa1a41b to cc517c6c, not yet in a release). **Don't publish these passages until a release with cc517c6c is live.** Until then the live bot keeps a writer who joined every round in the next round after `/final`, and `/late` in a chain says "Word count updated" without the round.
 
 - `/final` takes a writer out of the later rounds they joined, with a "Stay for …" button; `/undo` puts them back; in the break it also leaves the round about to start, and a count with it goes on the just-ended round's board.
 - Pages: `docs/sprinting/chains.md` (the `/final` section), `docs/help/misc-sprint.md` (the pointer at the end of "Final").

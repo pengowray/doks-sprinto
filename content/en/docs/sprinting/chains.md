@@ -197,23 +197,23 @@ In a chain, {{<slashembed name="final" >}} gives your final count for the round 
 If you joined every round, Sprinto replies:
 
 {{< reply >}}
-Final count: 1,250 words (250 new). Since your count is final, you're out of the rest of the chain.
+Final count for the chain: 1,250 words (250 new).
 {{< /reply >}}
 {{< buttons >}}
 {{< button "Rejoin the rest of the chain" >}}
 {{< /buttons >}}
 
-The **Rejoin the rest of the chain** button puts you back in the later rounds and keeps you marked done. {{<slashembed name="undo" >}} straight after `/final` undoes the `/final` and puts you back in the later rounds.
+The **Rejoin the rest of the chain** button puts you back in the later rounds, and the reply changes to "Word count updated: 1,250 words (250 new). Marked done for this round." {{<slashembed name="undo" >}} straight after `/final` undoes the `/final` and puts you back in the later rounds.
 
 With `next` or `all`, `/final` keeps you in later rounds. `next` keeps you in the next round, and `all` keeps you in the rest of the chain:
 
 {{<slash name="final" key0="count" val0="1250 next" >}}
 {{<slash name="final" key0="count" val0="1250 all" >}}
 
-In the break between rounds, `/final` takes you out of the rest of the chain, including the round about to start. A count given with `/final` in the break goes on the scoreboard of the round that has just ended, the same as {{<slashembed name="late" >}}. Like `/late`, `/final` can change that scoreboard until late edits for the round close. For example, `/final 1300` in the break after round 2 replies:
+In the break between rounds, `/final` takes you out of the rest of the chain, including the round about to start. A count given with `/final` in the break goes on the scoreboard of the round that has just ended, the same as {{<slashembed name="late" >}}. Like `/late`, `/final` can change that scoreboard until late edits for the round close. For example, `/final 1300` in the break after round 2 puts 1,300 words on round 2's scoreboard and replies:
 
 {{< reply >}}
-Round 2 word count updated: 1,300 words. Since your count is final, you're out of the rest of the chain, including round 3.
+Final count for the chain: 1,300 words.
 {{< /reply >}}
 
 ## Leave a chain
