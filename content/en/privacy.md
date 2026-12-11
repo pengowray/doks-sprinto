@@ -3,7 +3,7 @@ title: "Privacy Policy"
 description: "Policies regarding the collection, use, and disclosure of Personal Information"
 url: "/privacy"
 date: 2024-06-10T19:00:18+10:00
-lastmod: 2026-12-11T12:00:00+11:00
+lastmod: 2026-12-12T12:00:00+11:00
 draft: false
 images: []
 ---
@@ -30,7 +30,7 @@ If you choose to use this Service, then you agree to the collection and use of i
 
 ### Website visitors
 
-For the sprintobot.com website:
+For the sprintobot.com website (not app.sprintobot.com):
 
 - I don't collect personal information through this website.
 - No information is sold to third-parties.
@@ -46,20 +46,27 @@ For the sprintobot.com website:
 Data I collect when you use Sprinto:
 
 - **Your Discord user ID, username, display name and server nickname**: to record your sprints and settings, and to show your name in Sprinto's replies. Sprinto stores one server nickname for you: the one from the server where it last saw you.
-- **Your timezone**, if you set one with `/timezone`: for sprints that start or end at a clock time, such as `at 14:30`. `/timezone none` clears it.
-- **Your personal settings**: your last word count (used when you join with `same`), how many chimes may mention you (**Max chimes**), and which quotes and phrases you have been shown recently, so that they don't repeat.
+- **Signing in**: Discord gives Sprinto your user ID, username and avatar, and app.sprintobot.com uses cookies to keep you signed in. If you share your server list, Sprinto stores which of those servers it is in. You can delete the stored list in Settings.
+- **Your timezone**: used for clock times and project dates. If you haven't set one, Sprinto takes it from your device when you use the Focus Lounge or app.sprintobot.com.
+- **Your personal settings**: everything you choose in Settings, your last word count, your notices and whether you read them, and the quotes and phrases you were shown recently.
 - **Sprint history**: used for scoreboards and for overall statistics.
   - For each sprint: the server and channel, the start time, the length, how the sprint ended, the sprint command as typed, the channel's and server's default sprint settings at the time, the round number and totals for a chain sprint, and the votes in any vote to cancel it.
   - For each person in the sprint: their word count, starting count and rank, when they joined and in what order, whether they reported a count, their last update, and how they gave each count.
   - If a late word count changes a posted scoreboard, the earlier version of the results is kept too.
 - **Scoreboards**: for each scoreboard Sprinto posts, its message ID, its emoji theme, the quote shown on it, and which writers on it were supporters. Used to update or clean up a posted scoreboard later.
 - **Ping lists**: for each channel, who is signed up to be pinged at the start of sprints, for how many sprints or always, and when each person was last pinged. Sprinto checks with Discord whether the people on a ping list are still in the server, and takes anyone who has left off the list.
-- **Tasks** (closed beta, in some servers): when you join a sprint with a task, such as `/join todo washing up`, Sprinto stores the task label (up to 20 characters, shown on the scoreboard), any private detail you add after a colon (never posted), folder names, goals and progress, and a record of each task in each sprint.
+- **Sprint times**: the times you choose to be pinged. Anyone in the channel can see them.
+- **Tasks and to-dos**: Sprinto stores their names and progress, even after deletion. In a sprint, others see the whole name, including anything after a colon, unless a server admin hides to-do text in the channel. Private details from older versions are stored but not shown.
+- **Projects and goals**: Sprinto stores your projects, goals, word counts and notes, including archived projects and deleted records. Others can see project and part names on the scoreboard, unless you switch them off, and in replies to commands you type with the project's code.
+- **TrackBear or a compatible site**, if you connect one: Sprinto sends it the writing records you choose and later changes, and reads your projects, entries and goals there. Sprinto stores your API key, encrypted, until you disconnect. Records already sent stay on the site.
+- **Chatter in the Focus Lounge**: anyone in the channel can see when you join, leave or give a count, and any note you add.
+- **Scheduled sprints and events**: who books, hosts and joins them, and the totals they report. Anyone in the channel can see who books and hosts. Anyone with the server's calendar link can see the hosts and the booker's timezone.
 - **Your Discord roles**: Sprinto reads your roles in a server to determine what you can do there, and which group you're in, such as your team in a writing challenge (closed beta). For a challenge, Sprinto also stores your roles. When the challenge's results are final, Sprinto deletes all of them except the team roles.
 - **Feedback**: `/feedback` posts your message anonymously on the support server. Sprinto stores your message, who sent it, the server and channel it was sent from, the message IDs, and my reply, so that my reply can reach you.
-- **Moderation records**: when a Sprint Admin uses **Clean up these results** to take a task label off a posted scoreboard, Sprinto stores the old label, the new label, whose task it was, and who removed it. Only I can see these records. When a Sprint Admin takes a quote off a scoreboard, Sprinto stores who removed it, the server, and the quote. When someone reports a quote, Sprinto stores who reported it, the server, channel and message, the reason they picked, and any note they added.
+- **Moderation records**: text hidden on scoreboards, whose it was, and which Sprint Admin hid or restored it. The server's Sprint Admins can restore the text, but only I can see the admin's name. Old quote reports, and who made them, may still be stored.
 - **Servers**: once a day, for each server Sprinto is in, the server ID and name, Discord's approximate member count, the number of channels, the server owner's user ID, and when Sprinto joined the server. Used to identify which servers Sprinto is in.
 - **Channel IDs**: to store each channel's settings, sprints and ping list, and to record the channel each command was used in. Channel names are stored only in the old Sprinto bot's logs.
+- **Usage records**: how often and when you open the Focus Lounge, the Schedule screen and app.sprintobot.com each day. Only I can see them.
 - **Messages you send to Sprinto**: see [Messages to Sprinto](#messages-to-sprinto).
 - **Pets and companion seats**: see [Pets and companion seats](#pets-and-companion-seats).
 - **The old Sprinto bot's logs**: see [Logs from the old Sprinto bot](#logs-from-the-old-sprinto-bot).
@@ -73,17 +80,17 @@ Sprinto also stores the user IDs of some people who have not used it:
 
 When voice is switched on for a server, Sprinto joins the voice channel deafened, and never receives audio.
 
-User and usage details are <b><i>never</i></b> shared with third-parties. If you support Sprinto on Patreon or Ko-fi, the data listed under [Patreon and Ko-Fi supporters](#patreon-and-ko-fi-supporters) is stored as well. This information is used to provide the core functionality of the bot, including tracking sprint progress, managing sprint settings, providing rewards, and generating sprint statistics.
+User and usage details are not shared with third-parties, except the companies listed under [Service Providers](#service-providers) and any site you connect, such as TrackBear. If you support Sprinto on Patreon or Ko-fi, the data listed under [Patreon and Ko-Fi supporters](#patreon-and-ko-fi-supporters) is stored as well. This information is used to provide the core functionality of the bot, including tracking sprint progress, managing sprint settings, providing rewards, and generating sprint statistics.
 
 ### Messages to Sprinto
 
-Sprinto stores a record of every message addressed to it, and of every Sprinto slash command you use. A message is addressed to Sprinto if it:
+Sprinto stores a record of messages addressed to it, slash commands, and commands you give with a button in the Focus Lounge. A message is addressed to Sprinto if it:
 
 - mentions Sprinto,
 - starts with `!`, `/` or `_` (a message in italics, such as `_this_`, doesn't count), or
 - is a direct message to Sprinto.
 
-For each one, Sprinto stores the time, the server and channel, your user ID, the command, everything you typed after the command word, and Sprinto's reply. For example, for `@Sprinto words 1200 final`, Sprinto stores the command `words`, the text `1200 final`, and its reply. I use these records to fix problems and to monitor how Sprinto is used.
+For each one, Sprinto stores the time, the server and channel, your user ID, the command, the text after the command word, and Sprinto's reply. For example, for `@Sprinto words 1200 final`, Sprinto stores the command `words`, the text `1200 final`, and its reply. I use these records to fix problems and to monitor how Sprinto is used.
 
 ### Pets and companion seats
 
@@ -107,7 +114,7 @@ The old Sprinto bot's logs from November 2018 onward were imported into Sprinto'
 If you choose to support the development of Sprinto Bot through Patreon or Ko-Fi, your support is linked to your Discord account. This is used to provide you with the appropriate rewards.
 
 - **Patreon**: Sprinto uses the Discord account connected to your Patreon account.
-- **Ko-fi**: Sprinto matches the email address on your Ko-fi payment to a supporter who is already linked, for example through Patreon.
+- **Ko-fi**: Sprinto matches the email address on your payment to a supporter who is already linked. If none matches, Sprinto uses the Discord account connected to your Ko-fi account.
 
 I have also linked Ko-fi supporters by matching their Discord names against the old Sprinto bot's command logs.
 
@@ -120,7 +127,7 @@ Sprinto stores this information about supporters:
 - **Support level**: a number worked out from your total support. Sprinto shows it to you only in its reply to `/redeem`.
 - **`/redeem` codes**: who created each code, who redeemed it, and when.
 
-This information is stored securely and is not shared with third-parties.
+This information is stored securely and is not shared with third-parties, except the [Service Providers](#service-providers) that store Sprinto's data.
 
 Payment processing is handled by Patreon and Ko-Fi. The Service (Sprinto Bot) never sees or stores your payment card details. It does store the payment amounts, dates and notices listed above.
 
@@ -196,13 +203,17 @@ We use Discord to provide the core functionality of the Service. Discord is a ch
 
 This website is hosted on GitHub Pages, a service provided by GitHub, Inc. GitHub processes the IP addresses of visitors to this website. You can read their Privacy Statement at https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement.
 
+### Hosting and storage
+
+Sprinto runs on a DigitalOcean server, and nightly backups are stored with Backblaze. I reach my admin pages through Cloudflare. On app.sprintobot.com, your browser loads pet pictures from jsDelivr, which receives your IP address.
+
 ### Payments
 
 We may provide paid products and/or services within the Service. In that case, we use third-party services for payment processing (e.g. payment processors). We will not store or collect your payment card details. That information is provided directly to our third-party payment processors whose use of your personal information is governed by their Privacy Policy. These payment processors adhere to the standards set by PCI-DSS as managed by the PCI Security Standards Council, which is a joint effort of brands like Visa, MasterCard, American Express and Discover. PCI-DSS requirements help ensure the secure handling of payment information. The payment processors we work with are: PayPal Their Privacy Policy can be viewed at https://www.paypal.com/webapps/mpp/ua/privacy-full; Patreon Their Privacy Policy can be viewed at https://www.patreon.com/privacy; Ko-Fi Their Privacy Policy can be viewed at https://more.ko-fi.com/privacy.
 
 ## Information we do not collect
 
-The Sprinto Bot Discord app and this website <b><i>do not</i></b> collect: Internet Protocol (“IP”) addresses, birthdates, payment card details, phone numbers, device name, operating system version, nor the content of chat messages unless they are addressed to Sprinto Bot (see [Messages to Sprinto](#messages-to-sprinto)). The exception is the old Sprinto bot's command logs, where some entries from before 30 August 2022 include parts of ordinary chat messages (see [Logs from the old Sprinto bot](#logs-from-the-old-sprinto-bot)). GitHub, which hosts this website, processes visitors' IP addresses (see [GitHub](#github)).
+The Sprinto Bot Discord app and this website <b><i>do not</i></b> collect: birthdates, payment card details, phone numbers, nor the content of chat messages unless they are addressed to Sprinto Bot (see [Messages to Sprinto](#messages-to-sprinto)). The exception is the old Sprinto bot's command logs, where some entries from before 30 August 2022 include parts of ordinary chat messages (see [Logs from the old Sprinto bot](#logs-from-the-old-sprinto-bot)). GitHub, which hosts this website, processes visitors' IP addresses (see [GitHub](#github)). The web server for app.sprintobot.com may log visitors' IP addresses and browser details.
 
 Names and email addresses of Patreon and Ko-fi supporters are stored, as described under [Patreon and Ko-Fi supporters](#patreon-and-ko-fi-supporters).
 
@@ -210,4 +221,4 @@ Names and email addresses of Patreon and Ko-fi supporters are stored, as describ
 
 If you have any questions about this Privacy Policy, You can contact me: privacy@sprintobot.com or ask @pengowray on Sprinto's Support Server.
 
-Effective Date: _11 December 2026_
+Effective Date: _12 December 2026_

@@ -126,7 +126,8 @@ Added on 2026-12-11:
 ### For the owner
 
 - [x] **Past sprints and TrackBear / nano 2.0 are open to everyone on the live bot** (the owner's OK to publish, 2026-12-11).
-- [ ] **The privacy policy is behind the bot.** `content/en/privacy.md` calls tasks a closed beta, and describes the right-click "Clean up these results", which is gone. It doesn't mention sprint times, Projects, goals, the TrackBear or nano 2.0 key, or the list of servers a writer can share with the Focus Lounge. Sprinto stores all of them.
+- [x] **The privacy policy is behind the bot.** (2026-12-12: brought up to v1.89 with the owner's OK.) It called tasks a closed beta and didn't mention sprint times, Projects, goals, TrackBear, the Focus Lounge or the backups.
+- [ ] **Web server log for app.sprintobot.com:** the privacy policy says it "may log" IP addresses and browser details. Check `/etc/caddy/Caddyfile` on the live server, and say "logs" (with how long it keeps them) or take the sentence out.
 - [ ] **`vff`** (very fast finish) was named on two chain pages and explained nowhere, so it now has a row in the flags table on `docs/sprinting/sprint.md`. The bot's code calls it undocumented. To take it off the site, remove it from all three.
 - [ ] **Scheduling:** `docs/whats-new.md` says "A way to schedule sprints is planned." Keep it, or cut it while scheduling is a closed beta.
 - [ ] **Reporting a quote:** the bot has no button for it now. `docs/help/settings.md` sends people to `/feedback`.
