@@ -143,6 +143,13 @@ The bot's `main` has these fixes, and v1.89 doesn't. Change the pages when they 
 - [ ] `docs/help/curious.md`, `sprintmc`: replace the quoted reply with the new one, and cut the paragraph under it about `/settings roles`, which the reply now covers.
 - [ ] `docs/help/emojipet.md`, "While you're in a sprint": the buttons are greyed out with no companion too, and on the website and in the Focus Lounge.
 
+If the release also has the owner's 2026-12-12 decisions on chains:
+
+- [ ] `docs/sprinting/chains.md`: the paragraph that says `/final 1300` from a writer who hasn't joined the next round joins them to it ("If you haven't joined the next round, use /late"). The count now goes on the round that ended, the same as for a writer who has joined.
+- [ ] `no more` now takes only the writer out of the later rounds, with or without a count. Take it out of the ways to stop a chain early in `docs/sprinting/chains.md` ("Stop a chain early"), `docs/sprinting/sprint.md` ("Stopping a chain early"), `docs/help/faq.md` ("(or `no more`) ends the chain") and `docs/sprinting/admin-sprint.md` ("### last one"). Add `@Sprinto no more` and `@Sprinto 1250 no more` to the passage on leaving the later rounds, and change the `no more` row in `docs/sprinting/words.md`, which says it reads as `final`.
+- [ ] Teach `/sprint last round` where the pages lead with `/sprint last one`: `last one` also means "leave the later rounds myself" in `/final 100 last one`.
+- [ ] `docs/help/settings.md`: add a row for the Patreon asks switch, under Post-sprint text, and mention it in the Post-sprint text row ("While it's off, the panel shows Quotes and Family-friendly struck through").
+
 ## Settled 2026-09-30
 
 - [x] Patreon sync is running on the live bot.
