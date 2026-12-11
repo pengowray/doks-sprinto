@@ -110,34 +110,27 @@ These page passages describe behaviour that is on `main` but not in v1.64. Keep 
 - [ ] `docs/sprinting/sprint.md`: nops does nothing in the bot now; restore if fixed (at "no bell Turn off all chimes for this sprint. See chimes. Synonyms: almost any w")
 - [ ] `docs/start/invite.md`: screenshot out of date: shows a "✓ BOT" badge next to Sprinto; Discord now labels apps "APP" (at "![Image](/images/sprinto-invite-dialog.png)")
 
-## Later pass (Focus Lounge, to-do, projects, scheduling)
+## Everything here is live (checked 2026-12-11)
 
-2026-11-01: to-dos and Projects now have their own pages (`docs/sprinting/todos.md`, `docs/sprinting/projects.md`), and both are open to everyone on the live bot. `/settings roles` is live too (since v1.66), so the removed roles paragraphs below can come back. Scheduling, events, MC shifts and the Sprint Planner's longer limits are still a closed beta: keep them off the site.
+The pages describe the bot at v1.89, which is what runs on the live bot. The passages that were held back are all released: `deadline` and `late` (v1.70), `/todo-progress` (v1.71), and `/final` in a chain, which v1.89 changed again (a plain `/final` is for this round only). Nothing on `rust-release` has to wait for a release.
 
-- [ ] `docs/help/activesprinter.md`: /settings roles can pick the Sprint MC and Sprint Admin roles (main only)
-- [ ] `docs/help/admin.md`: /settings roles can pick the Sprint MC and Sprint Admin roles (main only)
-- [ ] `docs/help/settings.md`: /settings roles can pick the Sprint MC and Sprint Admin roles (main only)
-- [x] `docs/sprinting/words.md`: task sprints (closed beta) (2026-11-01: covered by the new To-dos page)
-- [ ] `docs/start/setup.md`: /settings roles can pick the Sprint MC and Sprint Admin roles (main only)
-- [ ] `docs/help/curious.md`: choosing the Sprint MC and Sprint Admin roles in `/settings roles` (1 paragraph(s) removed)
-- [ ] `docs/sprinting/admin-sprint.md`: choosing the Sprint MC and Sprint Admin roles in `/settings roles` (2 paragraph(s) removed)
-- [ ] `docs/whats-new.md`: choosing the Sprint MC and Sprint Admin roles in `/settings roles` (1 paragraph(s) removed)
+The bot's `main` is ahead of v1.89. These are closed beta and stay off the site: scheduling, events, the Sprint Planner, Room stats, Server stats and Challenges.
 
-## Ahead of live: `deadline` and `late` (added 2026-11-01)
+Added on 2026-12-11:
 
-The bot's `main` changed `late` on 2026-11-01 (commit c53d3680, in v1.70). **Don't publish these pages until v1.70 or later is live.** Until then the live bot still reads `late 20` as "20 minutes after time's up" and has no `deadline`.
+- New pages: `docs/sprinting/focus-lounge.md` and `docs/sprinting/goals.md`.
+- Choosing the Sprint MC and Sprint Admin roles in `/settings roles` is back on seven pages.
+- Past sprints, TrackBear and nano 2.0, sharing an image, joining to watch, sprint times, and limiting who can use `/sprint` and `/join` in Discord's Integrations settings.
+- The vote to cancel with 🛑 and ✍️.
 
-- `deadline N` closes late edits N minutes after time's up (the old `late N`). `late N` now counts from when word counts are due. Default `deadline 10 late 5`, the later one wins.
-- Pages that describe it: `docs/sprinting/sprint.md` ("deadline and late", the combined example under "for", the Limits table and the note under it), `docs/sprinting/words.md` ("I forgot to report"), `docs/sprinting/basics.md` ("If you forget to report"), `docs/sprinting/chains.md` (late edits per round), `docs/start/setup.md` (built-in default and the panel mock-up), `docs/help/settings.md` (limits bullet), `docs/whats-new.md` (late-edit entries and `/settings sprint-defaults`).
-- `/task-progress` is renamed `/todo-progress` (commit 279b7380, after v1.70), with the time's-up line "Doing to-dos? Say how they went with `/todo-progress`." Pages: `docs/sprinting/todos.md`, `docs/help/settings.md` (Show to-do text), `docs/whats-new.md`. Typed `@Sprinto task-progress` still works, but the `/task-progress` slash command goes when the bot next registers its commands. Publish after the release with the rename, or put the old name back.
-- Everything else added on 2026-11-01 (To-dos, Projects and project codes, `until next N`, the bare-number rule, the minus sign, a count after `/final`, the FAQ's Projects answer and the Focus Lounge WPM hover) is live in v1.69.
+### For the owner
 
-## Ahead of live: `/final` in a chain (added 2026-11-13)
-
-The bot's `main` changed `/final` in chains on 2026-11-13 (commits 2aa1a41b to cc517c6c, not yet in a release). **Don't publish these passages until a release with cc517c6c is live.** Until then the live bot keeps a writer who joined every round in the next round after `/final`, and `/late` in a chain says "Word count updated" without the round.
-
-- `/final` takes a writer out of the later rounds they joined, with a "Stay for …" button; `/undo` puts them back; in the break it also leaves the round about to start, and a count with it goes on the just-ended round's board.
-- Pages: `docs/sprinting/chains.md` (the `/final` section), `docs/help/misc-sprint.md` (the pointer at the end of "Final").
+- [ ] **The privacy policy is behind the bot.** `content/en/privacy.md` calls tasks a closed beta, and describes the right-click "Clean up these results", which is gone. It doesn't mention sprint times, Projects, goals, the TrackBear or nano 2.0 key, or the list of servers a writer can share with the Focus Lounge. Sprinto stores all of them.
+- [ ] **`vff`** (very fast finish) was named on two chain pages and explained nowhere, so it now has a row in the flags table on `docs/sprinting/sprint.md`. The bot's code calls it undocumented. To take it off the site, remove it from all three.
+- [ ] **Scheduling:** `docs/whats-new.md` says "A way to schedule sprints is planned." Keep it, or cut it while scheduling is a closed beta.
+- [ ] **Reporting a quote:** the bot has no button for it now. `docs/help/settings.md` sends people to `/feedback`.
+- [ ] **Discord's Use Activities permission:** nobody has tried whether turning it off stops the Focus Lounge from opening. If it does, add a line to "If something goes wrong" on the Focus Lounge page.
+- [ ] **Screenshots that would help most:** the Focus Lounge during Focus time, the join card, a vote to cancel, `/settings roles`, a pet's card in `/pets`, and Past sprints.
 
 ## Settled 2026-09-30
 

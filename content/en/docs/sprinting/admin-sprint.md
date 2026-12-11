@@ -24,7 +24,7 @@ Start a 30-minute locked sprint in 5 minutes, with 10 minutes at the end to give
 
 If anyone else tries to cancel a locked sprint, Sprinto replies `Sorry, only an administrator or Sprint MC can cancel this sprint.` For a locked sprint, {{<atsprintoembed "status" >}} shows `Cannot be cancelled.`
 
-In a vote to cancel a locked sprint, people who aren't Sprint MCs can press ❌ but not ✅.
+In a vote to cancel a locked sprint, people who aren't Sprint MCs can press ✍️ (keep writing) but not 🛑 (cancel).
 
 See [Sprint (all options)]({{<relref "sprint" >}}) for the other options you can add to a `/sprint`.
 
@@ -69,14 +69,17 @@ Example:
 
 End the sprint at once, with no vote, however many people have joined.
 
-Once writing has started and other people are in the sprint, only a Sprint MC can use `/cancel-please`. Before writing starts, or when nobody else is in the sprint, anyone can use it, and a plain {{<slashembed name="cancel" >}} also ends the sprint at once.
+People who aren't Sprint MCs can use `/cancel-please` only in these cases, where a plain {{<slashembed name="cancel" >}} also ends the sprint at once:
+
+- Nobody else is in the sprint.
+- The person using it started the sprint, and writing hasn't started yet (or the chain is in a break).
 
 ### Vote to cancel
 
-Once writing has started and other people are in the sprint, {{<slashembed name="cancel" >}} starts a 2-minute vote with ✅ and ❌ buttons. The full rules are in [Vote to cancel]({{<relref "words" >}}#vote-to-cancel). A Sprint MC can decide the vote, even if they aren't in the sprint:
+When other people are in the sprint, {{<slashembed name="cancel" >}} starts a vote with two buttons: 🛑 to cancel the sprint and ✍️ to keep writing. The full rules are in [Vote to cancel]({{<relref "words" >}}#vote-to-cancel). A Sprint MC can decide the vote, even if they aren't in the sprint:
 
-- Press ✅ to cancel the sprint at once. The vote message then reads `@alex asked to cancel the sprint. Sprint MC @kit cancelled the sprint.`
-- Press ❌ to end the vote. The sprint continues, and the vote message then reads `@alex asked to cancel the sprint. Sprint MC @kit ended the vote, so the sprint continues.`
+- Press 🛑 to cancel the sprint at once. The vote message then reads `@alex asked to cancel the sprint. Sprint MC @kit cancelled the sprint.`
+- Press ✍️ to end the vote. The sprint continues, and the vote message then reads `@alex asked to cancel the sprint. Sprint MC @kit ended the vote, so the sprint continues.`
 
 A Sprint MC's own `/cancel` starts or joins a vote like anyone else's. To skip the vote, use `/cancel-please`. After a vote fails, nobody can start another vote for 5 minutes, but a Sprint MC can still use `/cancel-please`.
 
@@ -129,22 +132,13 @@ Move a running sprint on to its next stage now. This is mostly used for testing.
 
 If a sprint seems stuck, anyone can use {{< atsprintoembed "nudge" >}} without `please`. It works only when Sprinto can tell the sprint is stuck. `@Sprinto results` does the same as `@Sprinto nudge`. There's no `/nudge` slash command.
 
-### Clean up these results
+### Clean up the results
 
 {{<tag-admin>}}
 
-Take the quote off a posted scoreboard. Right-click the scoreboard (long-press on mobile) and choose **Apps** > **Clean up these results**. Sprinto shows a private panel:
+{{<slash name="lounge" >}}
 
-{{< reply ephemeral="1" >}}
-What should come off these results?
-{{< /reply >}}
-{{< buttons >}}
-{{< button "Remove the quote" >}}
-{{< /buttons >}}
-
-**Remove the quote** edits the quote out of the posted scoreboard, and Sprinto stops showing that quote in this server. Sprinto replies `Done. That quote won't be shown in this server again.`, then `That covers this server only. Report it as well and it can be looked at everywhere.` with a **Report it too** button. The reasons you can pick in a report are Offensive or upsetting, Wrongly attributed, Wrong or misleading, Not right for this server, and Something else, and you can add a note.
-
-By default, Discord shows **Clean up these results** only to members with the Administrator permission. A server can give it to another role in **Server Settings** > **Integrations**, but Sprinto still refuses anyone who isn't a Sprint Admin: `Sorry, you need to be a Sprint Admin to change settings.`
+Hide the quote, a writer's to-do names or a pet's name on a scoreboard that's already posted. You do this in the Focus Lounge: see [Clean up the results]({{<relref "focus-lounge" >}}#clean-up-the-results) for the steps.
 
 ### Sprint MC and Sprint Admin roles
 
@@ -153,7 +147,7 @@ What each role can do:
 - **Sprint MC**: cancel sprints without a vote, lock sprints so only Sprint MCs can cancel them, and start sprints early.
 - **Sprint Admin**: everything a Sprint MC can do, and change Sprinto's settings for the server.
 
-The server owner and members with the Administrator or Manage Server permission are always Sprint Admins. Anyone with a role named Sprint MC or Sprint Admin also counts. See [Admin commands]({{<relref "admin" >}}).
+The server owner and members with the Administrator or Manage Server permission are always Sprint Admins. To make other people Sprint MCs or Sprint Admins, choose any role your server already has in {{<slashembed name="settings roles" >}}, or create a role with a name Sprinto recognizes, such as Sprint MC. See [Admin commands]({{<relref "admin" >}}).
 
 ## See also
 

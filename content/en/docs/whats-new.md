@@ -13,9 +13,10 @@ keywords: ["what's new", "changelog", "release notes", "rewrite"]
 - You can report or fix a word count after the scoreboard posts.
 - Setup is one command, {{<slashembed name="settings" >}}.
 - Pets are a collection now, managed with {{<slashembed name="pets" >}}.
-- You can join a sprint with a [to-do]({{<relref "todos" >}}), and keep a running total for each book in [Projects]({{<relref "projects" >}}).
+- You can start a sprint, join it and log your word count in the [Focus Lounge]({{<relref "focus-lounge" >}}), a panel inside Discord.
+- You can join a sprint with a [to-do]({{<relref "todos" >}}), keep a running total for each book in [Projects]({{<relref "projects" >}}), and set [goals]({{<relref "goals" >}}).
 
-{{<slashembed name="cancel" >}} starts a vote when other people are in the sprint.
+{{<slashembed name="cancel" >}} starts a [vote]({{<relref "words" >}}#vote-to-cancel) when other people are in the sprint.
 
 A few of these were fixed years ago in code that never made it to the live bot, so they're new to you even if they're old to me.
 
@@ -37,7 +38,7 @@ Asking for a `deadline` or `late` over 60 minutes, such as `deadline 99`, is ref
 
 **More numbers can be spelled out**, such as `for twenty` and `fifty new`.
 
-**`/same` uses the count you last joined with.** Every join records the count you joined with, including a plain {{<slashembed name="join" >}}, which starts you at 0 words. So after a plain join, `/same` offers 0 words next time.
+**`/same` uses the last word count you gave, in any sprint.** That can be a count from {{<slashembed name="words" >}}, {{<slashembed name="final" >}} or {{<slashembed name="late" >}}, or the starting count you joined with. A plain {{<slashembed name="join" >}} sets that count to 0 words. If you don't give a word count in that sprint, `/same` joins you with 0 words next time. If your last sprint was for a project, `/same` also [joins you for that project]({{<relref "projects" >}}#same-project).
 
 **Sprinto corrects obvious typos in a word count, and says so.** A small `↳` line says what was changed. When your word count could mean two things, Sprinto shows a button for each meaning.
 
@@ -49,13 +50,23 @@ Asking for a `deadline` or `late` over 60 minutes, such as `deadline 99`, is ref
 
 See [During the sprint]({{<relref "words" >}}) for how word counts work.
 
-## To-dos and Projects
+## The Focus Lounge
 
-**Join a sprint with a to-do: something you're doing that isn't a word count.** {{<slashembed name="join" key0="word-count" val0="todo washing up" >}} joins the sprint with a to-do, and the scoreboard shows it after your word count. You can have up to 5 to-dos in a sprint. When time's up, say how it went with {{<slashembed name="todo-progress" >}}. {{<slashembed name="same" key0="adjustment" val0="todos" >}} brings back the to-dos you didn't finish last time. See [To-dos]({{<relref "todos" >}}).
+**The Focus Lounge is a panel inside Discord where you can start a sprint, join it, log your word count and see the countdown.** Open it with {{<slashembed name="lounge" >}} in any server channel. See [Focus Lounge]({{<relref "focus-lounge" >}}).
 
-**Projects keeps a running total for each of your projects and its parts**, such as the chapters of a book. Set up your projects at [app.sprintobot.com](https://app.sprintobot.com) (sign in with Discord), or on the Projects screen of the Focus Lounge ({{<slashembed name="lounge" >}}).
+## To-dos, Projects and goals
+
+**Join a sprint with a to-do: something you're doing that isn't a word count.** {{<slashembed name="join" key0="word-count" val0="todo washing up" >}} joins the sprint with a to-do, and the scoreboard shows it after your word count. You can have up to 5 to-dos in a sprint, or up to 4 if you also have a word count. When time's up, say how it went with {{<slashembed name="todo-progress" >}}. {{<slashembed name="same" key0="adjustment" val0="todos" >}} brings back the to-dos you didn't finish last time. See [To-dos]({{<relref "todos" >}}).
+
+**Projects keeps a running total for each of your projects and its parts**, such as the chapters of a book. Set up your projects at [app.sprintobot.com](https://app.sprintobot.com) (sign in with Discord), or on the Projects screen of the [Focus Lounge]({{<relref "focus-lounge" >}}).
 
 **Project codes record a sprint's count for a project.** Each project, part and task has a code, such as `#moby.ch2`. {{<slashembed name="join" key0="word-count" val0="1000 #moby.ch2" >}} joins the sprint with your count for Chapter 2. When no sprint is running, `/words 2300 #moby.ch2` sets Chapter 2's count in Projects, and `/words #moby.ch2` shows it. See [Projects]({{<relref "projects" >}}).
+
+**You can set writing goals**, such as 50,000 words in November or 1,667 words a day, and Sprinto counts your sprints toward them. A goal can count chosen projects, all your projects or everything you write. See [Goals]({{<relref "goals" >}}).
+
+**Past sprints lists the sprints you've joined, so you can add them to a project.** Open it from the Projects screen of the Focus Lounge, or on the website. See [Add past sprints]({{<relref "projects" >}}#add-past-sprints).
+
+**Sprinto can send your word counts to TrackBear or nano 2.0.** Link a project to a project on one of those sites, and Sprinto sends its counts there. See [Send your word counts to TrackBear or nano 2.0]({{<relref "projects" >}}#trackbear).
 
 ## Sprint commands
 
@@ -107,6 +118,8 @@ You can add options to either one, with an optional `but`:
 
 `all` carries your total forward into each round, and `all 1000` does the same starting from 1,000 words. To start every round from 0, use `all 0`. {{<slashembed name="leave" >}} takes you out of the chain.
 
+**`/final` marks you done for the round you're in, and you stay in the later rounds you joined.** To leave the later rounds too, use `/final 1250 no more`. See [Give a final count in a chain]({{<relref "chains" >}}#give-a-final-count-in-a-chain).
+
 **`last one` stops a chain after the round that's running.** That round finishes as usual, and the rest of the chain is dropped. `last round`, `last block`, `last focus` and `last sprint` also stop the chain. The person who started the chain, or a {{<role "@Sprint MC">}}, can stop a chain this way.
 
 See [Chain sprints]({{<relref "chains" >}}) for more, and [Chain timing]({{<relref "chain-timing" >}}) for diagrams.
@@ -137,7 +150,7 @@ See [Chain sprints]({{<relref "chains" >}}) for more, and [Chain timing]({{<relr
 
 **You can say the mark in words**: `next 5 minute mark`, `at the next 5 minute mark`, `in the next 5 minutes`, `next quarter`, `next half` and `until the next hour` all work.
 
-**`until next 5` ends at the next 5-minute mark.** Any number from 1 to 60 works, and the marks are counted from the start of each hour: `until next 7` ends at the next of :00, :07, :14 and so on up to :56. `until next quarter` and `until next half` work too. Add `for at least 10`, or `and at least 10`, to skip a mark that's less than 10 minutes away.
+**`until next 5` ends at the next 5-minute mark.** Any number from 1 to 60 works, and the marks are counted from the start of each hour: `until next 7` ends at the next of :00, :07, :14 and so on up to :56. `in next 7` counts the marks the same way. `until next quarter` and `until next half` work too. Add `for at least 10`, or `and at least 10`, to skip a mark that's less than 10 minutes away.
 
 **`for the next 30` starts now and ends in 30 minutes.** Any wait comes out of the 30 minutes: `for the next 30 in at least 3` waits 3 minutes, then you write for 27 minutes. The old bot refused `for the next 30`.
 
@@ -177,6 +190,12 @@ In a chime time, a minus sign counts back from the end of the sprint, and a plai
 {{<slash name="sprint" key0="options" val0="for 20 join 1000" >}}
 
 **Start the sprint and join it in one command.** The number is your starting count, in words. Sprinto posts it as an ordinary join, so others in the channel can see that you've joined.
+
+### Join to watch
+
+{{<slash name="join" key0="word-count" val0="watch" >}}
+
+**`/join watch` joins a sprint without writing.** Nobody waits for a word count from you at the end. See [Join to watch]({{<relref "misc-sprint" >}}#join-to-watch).
 
 ### Dry runs
 
@@ -228,7 +247,7 @@ The old bot had about ten near-identical setup commands: `setup-set-allowed-chan
 
 {{<slash name="settings server" >}} Server-wide defaults. Anyone can look, {{<tag-admin>}} to change.
 
-{{<slash name="settings roles" >}} The roles pinged at sprint start, using Discord's own role picker. {{<tag-admin>}} to change.
+{{<slash name="settings roles" >}} The roles pinged when a sprint starts in this channel, and the server's Sprint MC and Sprint Admin roles. You can choose any role your server already has, whatever its name. {{<tag-admin>}} to change.
 
 {{<slash name="settings sprint-channels" >}} Which channels allow sprints, using Discord's own channel picker. An empty list means sprints work anywhere, which is the default. {{<tag-admin>}} to change. The typed command `channels` adds, removes and resets sprint channels, and lists them, for example `@Sprinto channels add`.
 
@@ -252,11 +271,15 @@ The old bot had about ten near-identical setup commands: `setup-set-allowed-chan
 
 `max-sprint` is the only setting a channel can't loosen: if the server and the channel both set it, the smaller value applies, and adding `please` doesn't get past it.
 
+**A server can limit who starts and joins sprints.** Its choices for `/sprint` and `/join` in **Server Settings > Integrations > Sprinto** now apply to every way of starting or joining a sprint, including `@Sprinto` commands, buttons and the Focus Lounge. See [Limit who can start and join sprints]({{<relref "troubleshooting" >}}#limit-who-can-start-and-join-sprints).
+
 **Carl-bot can start sprints again.** If a channel opts in with `settings carl on`, another bot set up to do so, such as Carl-bot, can `@Sprinto` in that channel to start a sprint. See [Carl-bot x Sprinto]({{<relref "carlbot" >}}).
 
 More on all of this at [Settings]({{<relref "settings" >}}) and [Set up your server]({{<relref "setup" >}}).
 
 ## Pings
+
+**You can choose the days and hours when Sprinto pings you.** Set them in the Focus Lounge or on the website, under **Sprint times**. See [Only get pinged at certain times]({{<relref "pingme" >}}#sprint-times).
 
 **`pinguser N` pings for N sprints.** Asking to ping someone for the next 3 sprints now pings them for 3 sprints.
 
@@ -276,7 +299,7 @@ Sometimes slash commands stop working because of a problem at Discord. Sprinto n
 
 **Sprinto posts a note when slash commands stop reaching him.** In a channel with a sprint running, the note says what to type instead, such as `@Sprinto join same` or `@Sprinto words 200`. When slash commands work again, Sprinto crosses the note out. If Discord's status page reports the problem, the note says so and links status.discord.com.
 
-**{{<slashembed name="ping" >}} shows response times, with a chart.** It shows Sprinto's response time, Discord's published API response time and how response times vary across Sprinto's shards (its connections to Discord). It also shows which shard your server is on, and a chart of response times over the last two hours with Discord incidents marked. It lists the ping-list commands too, for anyone who meant {{<slashembed name="pingme" >}}. {{<atsprintoembed "ping" >}} shows the same.
+**{{<slashembed name="ping" >}} shows response times, with a chart.** It shows Sprinto's response time, Discord's published API response time and how response times vary across Sprinto's shards (its connections to Discord). It also shows which shard your server is on, how many commands and button clicks Sprinto answered and missed, and a chart of response times over the last two hours with Discord incidents marked. It lists the ping-list commands too, for anyone who meant {{<slashembed name="pingme" >}}. {{<atsprintoembed "ping" >}} shows the same.
 
 When Discord has an incident open, `/ping` shows it on its own highlighted card. If Sprinto last checked Discord's status page more than a minute ago, `/ping` checks the page again first.
 
@@ -302,7 +325,7 @@ The status changes as soon as Discord's status page reports a problem, without w
 
 If you used the old bot, these are the changes most likely to surprise you.
 
-**{{<slashembed name="cancel" >}} starts a 2-minute vote when other people are in the sprint.** The sprint is cancelled if the ✅ votes are at least twice the ❌ votes and come from at least a quarter of the sprinters; people who don't vote aren't counted on either side. A Sprint MC's ✅ cancels the sprint at once, and {{<slashembed name="cancel-please" >}} still cancels without a vote. Before the sprint starts, or if nobody else is in it, `/cancel` still ends it straight away.
+**{{<slashembed name="cancel" >}} starts a vote when other people are in the sprint.** The vote passes if there are at least twice as many 🛑 (cancel) as ✍️ (keep writing), and at least a quarter of the people in the sprint pressed 🛑. If you started the sprint, you can still cancel it without a vote until writing starts. See [Vote to cancel]({{<relref "words" >}}#vote-to-cancel).
 
 **On a single sprint, `next 5` is refused. Use `in next 5`.** In the old bot, `next 5` started the sprint on the next 5-minute mark. Now `next 5` is the same as `gap 5`, which sets the time between rounds in a chain, so on a single sprint Sprinto refuses it and shows both meanings. `next 5 minute mark` and `at the next quarter` still start the sprint on a clock mark, and Sprinto writes `in next 5` itself when it repeats a sprint or saves a default.
 

@@ -11,6 +11,8 @@ Word counts are on the honour system. You type in your own count, and Sprinto ne
 
 ## Your first sprint
 
+This section uses commands. To do the same steps with buttons, type {{<slashembed name="lounge" >}} to open the [Focus Lounge]({{<relref "focus-lounge" >}}), a panel with a countdown that opens inside Discord. People who use the Focus Lounge and people who type commands are in the same sprint.
+
 ### Start a sprint
 
 {{<slash name="sprint" >}}
@@ -19,7 +21,7 @@ With no options, `/sprint` starts a 15-minute sprint that begins in 1 minute. Th
 
 {{< reply >}}
 **JOIN THE SPRINT**
-The next sprint runs for 15 minutes and will begin in 1 minute.
+The next sprint runs for 15 minutes and will begin in 60 seconds.
 `/join` (with your starting word count), or `/same` (use your last word count).
 {{< /reply >}}
 

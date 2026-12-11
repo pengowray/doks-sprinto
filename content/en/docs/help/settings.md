@@ -1,6 +1,6 @@
 ---
 title : "Settings"
-description: "The /settings command: your own settings, channel and server settings, ping roles, sprint channels, sprint defaults and the emoji theme"
+description: "The /settings command: your own settings, channel and server settings, roles, sprint channels, sprint defaults and the emoji theme"
 lead: "What each /settings panel shows, and how to change a setting"
 url: "docs/settings-admin"
 ---
@@ -9,15 +9,15 @@ All of Sprinto's settings are under {{<slashembed name="settings">}}. The comman
 
 | Command | What it's for |
 | --- | --- |
-| [`/settings me`](#your-sprint-settings) | Your own settings: chimes, your sprint companion and your time zone |
+| [`/settings me`](#your-sprint-settings) | Your own settings: chimes, your companion and your time zone |
 | [`/settings channel`](#channel-and-server-settings) | Settings for the channel you're in. They override the server's settings. |
 | [`/settings server`](#channel-and-server-settings) | Settings for every channel on the server |
-| [`/settings roles`](#roles) | The roles pinged when a sprint starts in this channel |
+| [`/settings roles`](#roles) | The roles pinged when a sprint starts in this channel, and the server's Sprint MC and Sprint Admin roles |
 | [`/settings sprint-channels`](#sprint-channels) | The channels sprints can run in |
 | [`/settings sprint-defaults`](#sprint-defaults) | The default start time, length and chimes for sprints |
 | [`/settings theme`](#emoji-theme) | The emoji in sprint announcements |
 
-Anyone can open these panels and see the settings. To change anything except your own settings, you need to be a Sprint Admin {{<tag-admin>}}: the server owner, anyone with the Administrator or Manage Server permission, or anyone with a role named {{<role "@Sprint Admin">}}.
+Anyone can open these panels and see the settings. To change anything except your own settings, you need to be a Sprint Admin {{<tag-admin>}}: the server owner, anyone with the Administrator or Manage Server permission, or anyone with a [Sprint Admin role](#roles).
 
 Sprinto sets nothing up when it joins your server: no channel, no role and no saved settings. It works straight away in every channel it can post in, and you only need these panels to change something.
 
@@ -88,7 +88,7 @@ The first column gives each setting's name as the panel shows it. Use the text k
 | **Shuffled leaderboard** | `shuffle-leaderboard` | Off | List the scoreboard in a random order with no rank numbers. Word counts are still shown, and pets are listed last. This takes the edge off the competition and lets sprinters work at their own pace. |
 | **Show to-do text** | `show-todo-text` | On | Show the words of each writer's [to-dos]({{<relref "todos" >}}) on the join messages and the scoreboard. With it off, the room sees only how many to-dos each writer has, such as "2 to-dos". Replies that only the writer sees, such as {{<slashembed name="todo-progress" >}}, still show the words. |
 | **Tidy sprints (autodelete joins & word counts)** | `tidy-sprints` | Off | Delete Sprinto's own join and word-count confirmations 45 seconds after they're posted, so a busy sprint doesn't fill the channel with them. Only Sprinto's confirmations are deleted, never anything a person typed. |
-| **Longest sprint allowed** | `max-sprint` | 2 hours | The longest sprint anyone can start here. You can set it anywhere from 15 minutes to 2 hours. Longer sprints are refused, even with `please`. A channel's setting can't be higher than the server's. To change it, click its button and type a number of minutes, or a length such as `1.5 hours`. Leave the box blank to use the server's setting. |
+| **Longest sprint allowed** | `max-sprint` | 2 hours | The longest sprint anyone can start here. You can set it anywhere from 15 minutes to 2 hours. Longer sprints are refused, even with `please`. A channel's setting can't be higher than the server's. To change it, click its button and type a number of minutes, or a length such as `1.5 hours`. The box opens empty, and sending it empty keeps the current setting. To go back to the server's setting, click the ✕ beside **Longest sprint allowed**, or type `@Sprinto settings max-sprint default`. |
 
 The emoji theme and the default sprint have their own panels: see [Emoji theme](#emoji-theme) and [Sprint defaults](#sprint-defaults).
 
@@ -129,7 +129,7 @@ You can also set Max chimes by typing. A number over 5 counts as 5, and the sett
 OK, I'll notify you on the last 2 chime(s) of each sprint.
 {{< /reply >}}
 
-**Sprint companion**: the pet who sprints with you, or "No pet". Change your companion with {{<slashembed name="pets">}}. See [Pets]({{<relref "emojipet" >}}).
+**Companion**: the pet who sprints with you, or "none". Change your companion with {{<slashembed name="pets">}}. See [Pets]({{<relref "emojipet" >}}).
 
 **Your timezone**: your time zone and the time there now, for example "Australia/Brisbane, where it's 3:45 pm. Change it with /timezone". If you haven't set one, the row reads "not set, so UTC is assumed, where it's 5:45 am. Set yours with /timezone". Sprinto needs your time zone for clock-time sprints such as `at 14:30`.
 
@@ -137,13 +137,27 @@ OK, I'll notify you on the last 2 chime(s) of each sprint.
 * `/timezone` followed by a city, country or clock name such as `PST` sets it. Discord suggests matches as you type.
 * `/timezone none` clears it.
 
+More of your own settings are in the [Focus Lounge]({{<relref "focus-lounge" >}}#settings) and at [app.sprintobot.com](https://app.sprintobot.com), such as colors and [the days and hours when you want pings]({{<relref "pingme" >}}#sprint-times).
+
 ## Roles
 
 {{<slash name="settings roles" >}}
 
-This panel shows the roles Sprinto uses. The first list, "Roles detected by name (view only):", shows the Active Sprinters, Sprint MC and Sprint Admin roles Sprinto found on the server by their names, or "not found" for a role Sprinto didn't find. To change these, create or rename the roles in Discord. See [Admin commands]({{<relref "admin" >}}) and [Active Sprinter role]({{<relref "activesprinter" >}}).
+Choose which roles Sprinto pings, and which roles make someone a Sprint MC or Sprint Admin. You can choose any role your server already has. Pick a list from the drop-down at the top of the panel:
 
-Below that are the roles Sprinto pings when a sprint starts in this channel, for example "Roles to always mention at the start of sprints in this channel: @Sprinters". A Sprint Admin also gets a role picker to change them. The picker takes up to 25 roles, and the list is saved when you close the picker. Everyone else sees the text only. See [Ping roles]({{<relref "pingme#ping-roles" >}}).
+| List | Applies to | What the roles in the list do | Maximum roles |
+| --- | --- | --- | --- |
+| **Sprint pings** | This channel | Sprinto mentions them when a sprint starts. See [Ping roles]({{<relref "pingme#ping-roles" >}}). | 25 |
+| **Sprint MC** | The whole server | Members can cancel sprints without a vote, lock sprints, and start them early. | 10 |
+| **Sprint Admin** | The whole server | Members can do everything a Sprint MC can, and change Sprinto's settings. | 10 |
+
+A Sprint Admin gets a role picker under the list. The list is saved when you close the picker, and the change applies at once. Everyone else can see the lists but not change them.
+
+* Only the server owner and members with the Administrator or Manage Server permission can change the **Sprint Admin** list. Other Sprint Admins see that picker greyed out.
+* A role with a name Sprinto recognizes, such as "Sprint MC", counts without being chosen. The panel shows it on a separate line, "Roles detected by name (can't be changed here):". To take the role off that line, rename it in Discord. See [Role names Sprinto accepts]({{<relref "admin" >}}#role-names-sprinto-accepts).
+* @everyone can't be a Sprint MC or Sprint Admin role.
+
+The **Sprint pings** list also shows whether Sprinto found an [Active Sprinters role]({{<relref "activesprinter" >}}).
 
 ## Sprint channels
 
@@ -184,7 +198,7 @@ This command sets the channel's default to `20 iab`, a 20-minute sprint starting
 A default can include most of what you can type after {{<slashembed name="sprint">}}. A few options have extra rules:
 
 * **Gap between chain rounds:** `20 gap 10` starts each new round 10 minutes after the previous round's writing time ends. The 10 minutes include the time for word counts. `20 break 7` gives a 7-minute break after the word counts are in. Setting `gap` replaces any `break`, and setting `break` replaces any `gap`. On a sprint without rounds, `gap` and `break` have no effect. Sprinto writes a saved gap back as `next`, for example `next 10`. See [Chain sprints]({{<relref "chains" >}}).
-* **Clock times:** a default needs more than one time, so `at :00/:30` works and `at :30` doesn't. A default with `until` also needs `for at least`, which sets the shortest sprint: `until :00/:30 for at least 10`.
+* **Clock times:** a default needs more than one time, so `at :00/:30` works and `at :30` doesn't. A default with `until` also needs `for at least`, which sets the shortest sprint: `until :00/:30 for at least 10`. For every 5-minute mark, use `in next 5` or `until next 5 for at least 10`.
 * **Limits:** a default with a break longer than 1 hour, or a `deadline` or `late` longer than 60 minutes, is refused.
 
 ## Emoji theme
@@ -206,17 +220,7 @@ To set the theme for this channel by typing, use {{<atsprintoembed "settings the
 
 If a quote is a problem, or just annoyingly prescriptive, tell me and I'll remove it from the database. Use {{<slashembed name="feedback">}} and include the quote itself, and what's wrong with it (or the author).
 
-An {{<tag-admin>}} can take a quote off results that are already posted, straight away:
-
-1. Right-click the sprint results the quote is on (long-press on mobile).
-2. Choose **Apps → Clean up these results**.
-3. Press **Remove the quote**.
-
-Sprinto edits the quote out of the posted results, and replies "Done. That quote won't be shown in this server again." Only you see the **Clean up these results** panel.
-
-Removing the quote this way covers only your server, so the panel then offers **Report it too**. **Report it too** asks why you're reporting the quote (Offensive or upsetting, Wrongly attributed, Wrong or misleading, Not right for this server, or Something else) and takes a note if you want to add one. Reports come to me and I read them by hand.
-
-**Clean up these results** works only for Sprint Admins. By default, Discord shows it only to members with the Administrator permission. To show it to your other Sprint Admins too, add their role in Server Settings → Integrations.
+A Sprint Admin {{<tag-admin>}} can take a quote off a scoreboard that's already posted, in the Focus Lounge: see [Clean up the results]({{<relref "focus-lounge" >}}#clean-up-the-results). Sprinto removes the quote from the scoreboard and doesn't use it again in your server. If you change your mind, click the quote again in the same place to bring it back. Other servers can still get the quote, so send {{<slashembed name="feedback">}} too if it's a problem everywhere.
 
 ## See also
 

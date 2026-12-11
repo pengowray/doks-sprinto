@@ -46,7 +46,9 @@ You can join a sprint at any time: during the join window, while people are writ
 
 ## Is there a way to keep a running scoreboard, set goals, or track progress over multiple sprints?
 
-Yes, now there is. [Projects]({{<relref "projects" >}}) keeps a running total for each of your projects and its parts, and you can set goals. Set it up at [app.sprintobot.com](https://app.sprintobot.com) (sign in with Discord), or on the Projects screen of the Focus Lounge ({{<slashembed name="lounge" >}}). To record a sprint's count for a project, add its project code when you join, such as `/join 1000 #moby.ch2`.
+Yes, now there is. [Projects]({{<relref "projects" >}}) keeps a running total for each of your projects and its parts, and you can set [goals]({{<relref "goals" >}}). Set it up at [app.sprintobot.com](https://app.sprintobot.com) (sign in with Discord), or on the Projects screen of the [Focus Lounge]({{<relref "focus-lounge" >}}) ({{<slashembed name="lounge" >}}). To record a sprint's count for a project, add its project code when you join, such as `/join 1000 #moby.ch2`.
+
+To add sprints you did before you set up a project, use [Past sprints]({{<relref "projects" >}}#add-past-sprints). Sprinto can also [send your word counts to TrackBear or nano 2.0]({{<relref "projects" >}}#trackbear).
 
 Each scoreboard can show a total for the room: "Combined word count: 1,234 words over 15 minutes." appears when 3 or more people wrote. A chain's last scoreboard adds a total for the whole chain, for example "Whole chain: 3,250 words over 75 minutes." For your own running total across sprints, use Projects.
 

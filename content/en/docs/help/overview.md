@@ -25,7 +25,9 @@ Sprinto runs writing sprints in Discord: everyone writes for a set time, then re
 - [Random sprint lengths]({{<relref "random" >}}): `hel`, `random`, dice and wheels that pick a sprint length for you
 - [During the sprint]({{<relref "words" >}}): join, leave, cancel, and setting your word count
 - [To-dos]({{<relref "todos" >}}): join a sprint with something you're doing that isn't a word count, and say how it went
+- [Focus Lounge]({{<relref "focus-lounge" >}}): a panel inside Discord with a countdown, and buttons to start a sprint, join it and log your word count. Open it with {{<slashembed name="lounge">}}
 - [Projects]({{<relref "projects" >}}): a running total for each project and part at [app.sprintobot.com](https://app.sprintobot.com), and project codes for your sprint counts
+- [Goals]({{<relref "goals" >}}): an amount to write by a date, or every day, week or month, with your progress toward it
 - [Pets]({{<relref "emojipet" >}}): your pet collection and the {{<slashembed name="pets">}} panel
 - [Emoji Pets TOS]({{<relref "emojipet-tos" >}}): the terms of service for pets
 - [Ping me]({{<relref "pingme" >}}): controlling mentions for the next sprint

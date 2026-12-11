@@ -120,6 +120,8 @@ A break can be at most 60 minutes, or 120 minutes if the command includes `pleas
 
 A room can set its own default gap or default break for chains, for example {{<atsprintoembed "settings preset 20 gap 10" >}} or {{<atsprintoembed "settings preset 20 break 7" >}}. Setting a default gap replaces the room's default break, and setting a default break replaces the room's default gap. On a single sprint, a default gap or break has no effect.
 
+A gap you type also overrides a default time for word counts that's too long to fit in the gap. For example, if the room's default sprint allows 10 minutes for word counts and you type `30 gap 5 x2`, each round gets the usual time for its length: 4 minutes 30 seconds for word counts, then a 30-second break. If you type both and they don't fit, as in `30 gap 5 reporting 10 x2`, Sprinto refuses: "Sorry, those don't fit: you asked for 10 minutes to post word counts, and only 5 minutes between rounds for it to happen in."
+
 A room's default break can be at most 60 minutes too. A longer default break is refused when someone tries to set it.
 
 ## What a round looks like
@@ -145,7 +147,7 @@ When round 2 starts, the break message is edited to one line: "**Round 2 of 3** 
 
 Sprinto posts the break message only when at least 30 seconds of the break are left before the join invitation. A `pomo` round's break is 1 minute, so the join invitation is posted as soon as the break starts, and there's no break message unless everyone reports early.
 
-After a round's scoreboard posts, you can still correct your count for that round with {{<slashembed name="late" >}} until late edits close, even while the next round runs. By default, late edits close 10 minutes after that round's time's up, or 5 minutes after word counts are due, whichever is later. In a chain, the 5 minutes count from the end of the longest time for word counts of any round. If the next round's time's up comes first, you can correct your count only until just before the next round's time's up. To change when late edits close, see [deadline and late]({{<relref "sprint" >}}#late).
+After a round's scoreboard posts, you can still correct your count for that round with {{<slashembed name="late" >}} until late edits close, even while the next round runs. The reply names the round, such as "Round 1 word count updated: 1,250 words (250 new)". By default, late edits close 10 minutes after that round's time's up, or 5 minutes after word counts are due, whichever is later. In a chain, the 5 minutes count from the end of the longest time for word counts of any round. If the next round's time's up comes first, you can correct your count only until just before the next round's time's up. To change when late edits close, see [deadline and late]({{<relref "sprint" >}}#late).
 
 ## Stay in for the next round
 
@@ -184,9 +186,11 @@ With a count, `/join next 1200` replies "You're in for round 2, starting from 1,
 
 Signing up with `/join next` also keeps the chain going. Two empty rounds in a row end a chain, but the round you signed up for always runs, and the round before it doesn't count as empty.
 
+To be in a round without writing, use `/join watch`. During a round, you watch that round only. Before the first round or during a break, you watch the round that's about to start. `/join watch all` also joins you as a writer in every later round. While a round is running, `/join watch next` is refused: use `/join watch` in the break. See [Join to watch]({{<relref "misc-sprint" >}}#join-to-watch).
+
 ## Give a final count in a chain
 
-In a chain, {{<slashembed name="final" >}} gives your final count for the round you're in and also takes you out of any later rounds you joined with `all` or `next`:
+In a chain, {{<slashembed name="final" >}} marks you done for the round you're in. You stay in any later rounds you joined with `all` or `next`:
 
 {{<slash name="final" key0="count" val0="1250" >}}
 {{<alts "Synonyms" >}}
@@ -194,7 +198,31 @@ In a chain, {{<slashembed name="final" >}} gives your final count for the round 
 {{<atsprinto "1250 final" >}}
 {{</alts>}}
 
-If you joined every round, Sprinto replies:
+{{< reply >}}
+Word count updated: 1,250 words (250 new). Marked done.
+{{< /reply >}}
+
+If you joined every round, Sprinto also sends you a note with a button for leaving the later rounds:
+
+{{< reply ephemeral="1" >}}
+You're still joined for the sprints after this one.
+{{< /reply >}}
+{{< buttons >}}
+{{< button "Leave the rest of the chain" >}}
+{{< /buttons >}}
+
+If you joined only the next round, the button names that round, such as **Leave round 2**. If you typed `@Sprinto 1250 final`, the button is under Sprinto's reply in the channel, and reads **Also leave the rest of the chain** or **Also leave round 2**.
+
+### Give a final count and leave the later rounds
+
+To mark yourself done and leave the later rounds in one command, add `no more` or `last`:
+
+{{<slash name="final" key0="count" val0="1250 no more" >}}
+{{<alts "Synonyms" >}}
+{{<slash name="final" key0="count" val0="1250 last" >}}
+{{<slash name="final" key0="count" val0="1250 and no more" >}}
+{{<slash name="words" key0="count" val0="1250 final and no more" >}}
+{{</alts>}}
 
 {{< reply >}}
 Final count for the chain: 1,250 words (250 new).
@@ -203,18 +231,15 @@ Final count for the chain: 1,250 words (250 new).
 {{< button "Rejoin the rest of the chain" >}}
 {{< /buttons >}}
 
-The **Rejoin the rest of the chain** button puts you back in the later rounds, and the reply changes to "Word count updated: 1,250 words (250 new). Marked done for this round." {{<slashembed name="undo" >}} straight after `/final` undoes the `/final` and puts you back in the later rounds.
+To go back into the later rounds, press **Rejoin the rest of the chain**, or use {{<slashembed name="undo" >}} straight after the command. `/undo` also takes back the final count.
 
-With `next` or `all`, `/final` keeps you in later rounds. `next` keeps you in the next round, and `all` keeps you in the rest of the chain:
+With `/words`, include the word `final`: `/words 1250 no more` is a final count for this round only.
 
-{{<slash name="final" key0="count" val0="1250 next" >}}
-{{<slash name="final" key0="count" val0="1250 all" >}}
+### Final counts during a break
 
-In the break between rounds, `/final` takes you out of the rest of the chain, including the round about to start. A count given with `/final` in the break goes on the scoreboard of the round that has just ended, the same as {{<slashembed name="late" >}}. Like `/late`, `/final` can change that scoreboard until late edits for the round close. For example, `/final 1300` in the break after round 2 puts 1,300 words on round 2's scoreboard and replies:
+If you've joined the next round, a count you give with `/final` in the break goes on the scoreboard of the round that has just ended, the same as {{<slashembed name="late" >}}. For example, `/final 1300` in the break after round 2 replies "Round 2 word count updated: 1,300 words (300 new)". You can do this until late edits for that round close. You stay in the round that's about to start. To leave it and the rest of the chain, use `/final 1300 no more`.
 
-{{< reply >}}
-Final count for the chain: 1,300 words.
-{{< /reply >}}
+If you haven't joined the next round, use {{<slashembed name="late" key0="count" val0="1300" >}} to change your count. `/final 1300` would join you to the next round with a starting count of 1,300 words, and mark you done.
 
 ## Leave a chain
 
@@ -252,9 +277,9 @@ The round that is running finishes as usual, and the rest of the chain is droppe
 
 The final scoreboard then says "🙂 Last one: The chain sprints have been stopped early." Anyone else who tries it gets "Sorry, only the sprinter who started this or a Sprint MC can end the chain early."
 
-To stop the round that is running as well, use {{<slashembed name="cancel" >}}. `/cancel` ends the whole chain. Before a round starts, during a break, or when nobody else is writing, `/cancel` ends the chain at once.
+To stop the round that is running as well, use {{<slashembed name="cancel" >}}. `/cancel` ends the whole chain. If other people are in the sprint, it starts a [vote to cancel]({{< relref "words" >}}#vote-to-cancel).
 
-During a round with other people in it, `/cancel` starts a 2-minute vote. See [During the sprint]({{< relref "words" >}}) for how cancelling works when other people are in the sprint.
+If nobody else is in the sprint, `/cancel` ends the chain at once, with no vote. The person who started the chain can also end it without a vote before the first round starts or during a break.
 
 A chain also stops if nobody joins. Sprinto posts no scoreboard for a round nobody joined, and the chain goes on. After two empty rounds in a row, the chain ends:
 
@@ -270,7 +295,18 @@ Anything you set before the first `then`, except the length and the start time, 
 
 This includes `round`. In `round 20 then 25`, the `round` applies to the second round too, so the second round's 25 minutes include the word counts. To make a later round's length writing time only, add `focus` to that round: `round 20 then 25 focus`.
 
-`quiet`, `noping` and `lock` apply to every round wherever you type them. `ff`, `noff`, `vff` and `nops` work differently: the first of these four flags in the command also applies to every round that has none of the four. A round with its own flag keeps that flag. So `25 then 50 noff` turns fast finish off for both rounds. [Sprint (all options)]({{< relref "sprint" >}}) explains each flag.
+`quiet`, `noping`, `novc` and `lock` apply to every round wherever you type them.
+
+`ff` and `noff` turn fast finish on or off, which sets how soon the scoreboard is posted once everyone has reported. The first of these two flags in the command also applies to every round that has neither flag. A round with its own flag keeps that flag:
+
+| Command | Fast finish |
+| --- | --- |
+| `25 then 50 noff` | off for both rounds |
+| `25 ff then 50 noff then 15` | on for rounds 1 and 3, off for round 2 |
+
+`vff` turns on very fast finish. If any round has `vff`, every round with fast finish on gets the very fast finish.
+
+[Sprint flags]({{< relref "sprint" >}}#sprint-flags) explains each flag.
 
 `in 5` or a clock time at the start of the command sets when the first round starts. Every later round starts at its time on the chain's timetable.
 

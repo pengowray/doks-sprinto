@@ -16,7 +16,7 @@ Pings are for one channel only.
 
 Sprinto sometimes adds this line under the results: "Participants may be tagged at the start of future sprints (automatically stops after 3 missed). `/forgetme` if you don't want to be included."
 
-To be pinged without joining a sprint first, use {{<slashembed name="pingme" >}}. To be pinged for every sprint in a channel, or never, use {{<slashembed name="pings-always" >}} or {{<slashembed name="pings-never" >}}.
+To be pinged without joining a sprint first, use {{<slashembed name="pingme" >}}. To be pinged for every sprint in a channel, or never, use {{<slashembed name="pings-always" >}} or {{<slashembed name="pings-never" >}}. To be pinged only on certain days or at certain hours, see [Only get pinged at certain times](#sprint-times).
 
 ### Who gets mentioned, and when
 
@@ -75,9 +75,6 @@ Sneak away like a ninja. Leave the current sprint, if you've joined one, and sto
 You have left the sprint and you won't receive a notification for the next sprint.
 {{< /reply >}}
 
-<!-- The bot deep-links here from /help always and /help never (help_always_never
-     in crates/sprinto-render/src/lexicon.rs). Keep the {#always-never} id, whatever
-     the heading says. -->
 ### pings-always / pings-never {#always-never}
 
 {{<slash name="pings-always" >}}
@@ -119,6 +116,27 @@ Other answers you can get:
 * "I've stopped pinging you at the start of sprints. Join a sprint to re-arm them." once your pings have run out.
 * "Your pings are off until you join a sprint; then: I'll ping you at the start of the next 3 sprint(s) here." after {{<slashembed name="forgetme" >}}, or if you've never joined a sprint in this channel.
 * "your pings are off"
+
+## Only get pinged at certain times {#sprint-times}
+
+Choose the days and hours when you want pings, and Sprinto pings you only for sprints that start in those hours.
+
+1. In the [Focus Lounge]({{<relref "focus-lounge" >}}#settings) ({{<slashembed name="lounge" >}}), press the cog to open **Your settings**, then choose **Sprint times**. On the website, [app.sprintobot.com](https://app.sprintobot.com), open **Settings** and choose **Sprint times**.
+2. Press **Set sprint times**. If you haven't set a time zone, Sprinto asks for it first.
+3. Press **Add hours** beside a day, and choose a start and an end. An end after midnight is marked "(next day)".
+4. Press **Save**.
+
+When you add your first hours, the switch **Only ping me at these times** turns on. To get pings at any time again, press **Edit sprint times**, turn the switch off and press **Save**. Your hours stay saved.
+
+How sprint times work:
+
+* Whether a sprint is in your hours depends on when its writing starts, not on when it's announced.
+* A sprint outside your times doesn't use up a ping. If you had 3 pings left, you still have 3.
+* Sprint times don't turn pings on. You still need to join a sprint or use {{<slashembed name="pingme" >}} in each channel where you want pings.
+* Your sprint times apply in every server.
+* You still get a mention in sprints you've joined, and when Sprinto mentions a ping role you have.
+
+While the switch is on, the replies to `/pingme`, `/pings-always` and `/pings-status` end with your sprint times, for example: "I ping you only for sprints that start during your sprint times: Weekdays 7 pm to 10 pm. Change them in the Focus Lounge settings."
 
 ## Let people who are interested in sprinting know about sprints
 
@@ -182,7 +200,7 @@ To ping a role at the start of every sprint in a channel, run this in that chann
 
  {{<slash name="settings roles" >}}
 
-The role picker ("Choose roles to ping at sprint start") takes up to 25 roles, and the list is saved when you close it. Anyone can open it to see the list; only a Sprint Admin can change it.
+The panel opens on **Sprint pings**, the list of ping roles for this channel. The role picker ("Choose roles to ping at sprint start") takes up to 25 roles, and the list is saved when you close it. If the channel has its own list, the panel also has a **Reset to server default** button. Anyone can open the panel to see the list; only a Sprint Admin can change it.
 
 {{<alts "Synonyms" >}}
 The typed commands still work: {{<atsprintoembed "pingroles" >}} lists the roles, and `pingroles add @role`, `pingroles remove @role` and `pingroles reset` change them. The reply lists the roles, for example "Roles to always mention at the start of sprints in this channel: @Sprinters", with "OK." in front after a change. If Sprinto can't read the mention as a role, it replies "Sorry, couldn't find that role."
@@ -190,7 +208,8 @@ The typed commands still work: {{<atsprintoembed "pingroles" >}} lists the roles
 
 Ping roles notes
 
-* Ping roles are **per channel**. If you want the same role pinged in three sprint channels, run {{<slashembed name="settings roles">}} in each of them.
+* Ping roles set in Discord are **per channel**. If you want the same role pinged in three sprint channels, run {{<slashembed name="settings roles">}} in each of them.
+* A channel without its own list uses the server's list, which you can set by role ID at [app.sprintobot.com](https://app.sprintobot.com), under **Settings** > **Servers**.
 * You can pick several roles, and different channels can use different combinations.
 * Sprinto doesn't give these roles to anyone. It only mentions roles that already exist. Setting up a self-assignable {{<role "@AlwaysPingMe">}} role is a job for Discord or another bot.
 * Ping roles are mentioned only when a sprint is announced. People who join are mentioned by name when the sprint starts and at time's up.

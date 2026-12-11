@@ -14,12 +14,8 @@ url: "docs/sprint-all-options"
 
 A channel or server can set its own default sprint: see [Channel and server defaults](#channel-and-server-defaults).
 
-<!-- {{<slash name="sprint" key0="options" val0="{{<tag-duration `for 15 minutes`>}} {{<tag-when `in 1 minute`>}} {{<tag-endtime `end 3 minute`>}}" >}} -->
-
 You can change the {{<param-duration "duration">}}, the {{<param-when "start time">}}, or both:
 {{<slash name="sprint" key0="options" val0="{{<tag-duration>}} {{<tag-when>}}" >}}
-
-<!-- {{< atsprinto "sprint `duration` `when` `preset` `other`" >}} -->
 
 Some examples:
 
@@ -30,7 +26,7 @@ Some examples:
 {{<example caption="Write until 1:30 pm, starting now. A time of day like `1:30 pm` needs your time zone: see [Time zones](/docs/sprint-all-options/#time-zones). {{<param-duration `until :30`>}} ends at the next half past the hour and works without a time zone.">}}
 {{<slash name="sprint" key0="options" val0="{{<param-duration `until 1:30 pm`>}} {{<param-when `now`>}}" >}}
 {{</example>}}
-{{<example caption="Start at 1:45 by the clock in your time zone. {{<param-when `at :45`>}} starts at the next :45 and works without a time zone.">}} <!-- tmi: {{<param-duration `for 15`>}} is optional because it's the bot's default."  -->
+{{<example caption="Start at 1:45 by the clock in your time zone. {{<param-when `at :45`>}} starts at the next :45 and works without a time zone.">}}
 {{<slash name="sprint" key0="options" val0="{{<param-when `at 1:45`>}} {{<param-duration `for 15`>}}" >}}
 {{</example>}}
 {{<example caption="A random length between 20 and 30 minutes, starting on the minute, 1 to 2 minutes from now. These options and more are explained below.">}}
@@ -45,8 +41,10 @@ Other options include [presets](#presets), which set the length and the start ti
 
 As you type in the `options` box, Sprinto suggests commands:
 
-- The first suggestion shows how Sprinto reads what you've typed. If Sprinto would refuse the command, the reason follows a `#`, so you see it before you send.
-- The suggestions after it complete the word you're typing. An empty box suggests a few common options.
+- The first suggestion is the command you typed. If Sprinto would refuse it, the reason follows `//`, so you see it before you send, for example `20 bladsfjk // ❌ not an option: "bladsfjk"`.
+- The next one can be the same sprint written out in full, including the channel's defaults. For `10` in a channel with no defaults, that's `in 1 focus 10 reporting 2m30s`: start in 1 minute, write for 10 minutes, then allow 2 minutes 30 seconds for word counts.
+- If there's a shorter way to type the sprint, Sprinto suggests that too, such as `20 5` for `for 20 in 5`.
+- While you're part-way through a word, suggestions complete it. An empty box suggests a few common options.
 
 Pick a suggestion to put it in the box, or send what you typed.
 
@@ -55,8 +53,8 @@ Pick a suggestion to put it in the box, or send what you typed.
 | `20 in 1 ?` or `20 in 1 help` | Only you see the answer: up to 3 one-line explanations, starting with the option just before the `?` (here, `in`), then a link to this page. No sprint starts. |
 | `?` | Sprinto answers with a link to this page. |
 | `20 in 5?` | The sprint starts. A `?` with no space before it isn't a question. |
-| `20 in 2 # starts in two minutes` | Starts `20 in 2`. A `#` followed by a space starts a note, and Sprinto ignores everything after it. `#20`, with no space, is a 20-minute sprint. |
-| `20 (let's go team)` | Starts a 20-minute sprint and posts the text in brackets, in bold, with the sprint's announcement. Square brackets work too. Brackets inside a `#` note aren't posted. |
+| `20 in 2 // starts in two minutes` | Starts `20 in 2`. A `//` with a space on each side starts a note to yourself, and Sprinto ignores everything after it. A `#` with a space on each side also starts a note. `#20`, with no space, isn't a note, and Sprinto refuses it: type `20`. |
+| `20 (let's go team)` | Starts a 20-minute sprint and posts the text in brackets, in bold, with the sprint's announcement. Square brackets work too. Brackets inside a `//` note aren't posted. |
 
 Sprinto ignores small joining words, so `starting in 8`, `run for 30 minutes` and `start a 30 minute sprint` all work. Quote marks around a pasted command are ignored, and so is a pasted `options:` label.
 
@@ -365,6 +363,8 @@ Start on the next 5-minute mark on the clock.
 
 For example, if the time is 11:32 pm in your time zone, `in next 5` starts the sprint at 11:35 pm, `in next 10` at 11:40 pm, and `in next 15` at 11:45 pm.
 
+The marks are counted from the start of each hour, whatever the number. `in next 7` starts at the next of :00, :07, :14 and so on up to :56, and then :00 again. At 10:58, `in next 7` starts at 11:00.
+
 `in the next 5 minutes` also means the next 5-minute mark, not any time within the next five minutes.
 
 Without `in`, `next 5` is the same as `gap 5`, which sets the time between rounds in a [chain](#chains). On a single sprint, such as `/sprint 20 next 5`, Sprinto refuses and suggests the start options:
@@ -511,8 +511,6 @@ Start a sprint with a single word, for example:
 | `long` | 30 minutes | in 2½ to 7½ minutes | | `longer`, `slow` |
 | `marathon` | 60 minutes | in 7½ to 13 minutes | `endtime 10`, a chime at halfway | `for a marathon` |
 | `megathon` | 120 minutes | in 7½ to 13 minutes | `endtime 10`, a chime at halfway, `please` | `for ages` |
-
-<!-- | `just` | `/sprint now` | -->
 
 `megathon` is over Sprinto's usual one-hour limit, so it adds `please` itself (see `please` under [flags](#sprint-flags)). A channel's or server's longest sprint still applies to it.
 
@@ -696,6 +694,10 @@ To join with a [to-do]({{<relref "todos" >}}), end the command with `/join todo`
 
 {{<slash name="sprint" key0="options" val0="15 /join todo art" >}}
 
+To start a sprint and [watch it without writing]({{<relref "misc-sprint" >}}#join-to-watch), end the command with `/join watch`:
+
+{{<slash name="sprint" key0="options" val0="20 /join watch" >}}
+
 ## Sprint flags
 
 | Keyword | Meaning |
@@ -704,7 +706,8 @@ To join with a [to-do]({{<relref "todos" >}}), end the command with `/join todo`
 | `noping` | Announce the sprint without pinging anyone. Synonyms: `no ping`, `no pings`, `nopings` |
 | `novc` | On servers in the voice beta, keep Sprinto out of [voice]({{<relref "voice" >}}) for this sprint. Synonyms: `no vc`, `shut up` |
 | `noff` | "No fast finish" — wait the full `endtime` for final word counts before posting the scoreboard, even if everyone has reported. Synonyms: `no ff`, `no fast finish` |
-| `ff` | Allow the fast finish, even if this channel's settings turn it off: the scoreboard is posted soon after everyone has reported. Synonym: `fast finish` |
+| `ff` | Allow the fast finish, even if this channel's settings turn it off: the scoreboard is posted about 12 seconds after everyone has reported. Synonym: `fast finish` |
+| `vff` | Very fast finish: the scoreboard is posted about 5 seconds after everyone has reported, with no message first. Synonyms: `vf`, `very fast finish` |
 | `no bell` | Turn off all chimes for this sprint. See [chimes](#chimes). Synonyms: almost any way of saying it, such as `no chime`, `no bells`, `nobell`, `zero chimes`, `without any bells`, `chime none`, `chime off`. `chime 0` also turns chimes off. |
 | `please` | Raise some of Sprinto's limits, such as the longest sprint (up to 2 hours). See [Limits](#limits). Synonyms: `pls`, `thanks`, `danke`, and a long list of other polite (and impolite) phrasings |
 | `lock` | Lock the sprint, so only a Sprint MC can cancel it. Only a Sprint MC can use `lock`. Synonyms: `locked`, `nocancel`, `no cancel`, `uncancellable`. See: [sprint admin commands]({{< relref "admin-sprint" >}}) |
@@ -799,7 +802,7 @@ Anything you set before the first `then`, other than the length and the start ti
 
 {{<slash name="sprint" key0="options" val0="for 20 quietly chime -5 then for 30 then for 10" >}}
 
-`quietly` and `lock` apply to every round wherever you type them, even after a `then`.
+`quietly`, `noping`, `novc` and `lock` apply to every round wherever you type them, even after a `then`. For `ff`, `noff` and `vff`, see [Options that apply to the whole chain]({{< relref "chains" >}}#options-that-apply-to-the-whole-chain).
 
 Add `identical` (or `exact`), and rounds that use the same wheel share one spin:
 
@@ -933,6 +936,7 @@ The channel's or server's longest sprint still applies.
 - The start marks in a default must be no more than 50 minutes apart: `at :00/30` works as a default, but `at :30` on its own doesn't.
 - A time of day, such as `at 14:30`, can't be a default. Minute marks can.
 - Defaults read minute marks in UTC. See [Time zones](#time-zones).
+- If a default ends on every 5-minute mark, from `:00` to `:55`, the Sprint defaults panel shows it as `until next 5`.
 
 ## "explain"
 
@@ -1020,28 +1024,6 @@ Other refusals:
 - Rounds in a chain: "Sorry, that's too many sprints in a row. I can chain up to 8 at once."
 
 A break over the limit is refused, with a button that runs the suggested command: "Sorry, a break of 90 minutes is too long. The longest break between rounds is 60 minutes. Adding `please` raises the limit a little. Try `for 5 x2 break 90 please`." Sprinto refuses to save a channel or server default over these limits. A default that is already over a limit, such as one saved before the limit existed, is cut to the limit when a sprint uses it: the break to 60 minutes, and a `deadline` or `late` to 60 minutes.
-
-<!-- | `delay <minutes>` | (removed) Delay the opening of the sprint by this many minutes. I've effectively removed this feature as it didn't seem useful. I can enable it on your server if you really want but you'll have to let me know why you want it). If your start time is too far into the future, part of the time will be converted into a delay. | -->
-<!-- | `help` | Gives you a link to this wiki page | -->
-
-<!--
-## `:<MM>`
-
-Where you see `:<MM>` it refers to a clock time without the hours. For example, to start a sprint at 7:35pm, you'd use `/sprint at :35`. There's no ambiguity because Sprinto can only start sprints less than an hour in advance.
-
-Use `/sprint now` to start a sprint immediately. If you try to start a sprint `at :35` when it's currently 7:35, Sprinto will think you want to start in about an hour (because 7:35:00 has already passed, so 8:35:00 is the next match for `:35`).
-
-Note you can leave off the colon (`:`) so long as you remember to include the keyword `at` or `until`.
-
-### Timezone notes for 'at' and 'until'
-
-Sprinto doesn't know your timezone, and assumes you have a more typical one:
-
-> Newfoundland, India, Iran, Afghanistan, Burma, Sri Lanka, the Marquesas, as well as parts of Australia use half-hour deviations from standard time, and some nations, such as Nepal, and some provinces, such as the Chatham Islands of New Zealand, use quarter-hour deviations.
-> — via Wikipedia, "[Time zone](https://en.wikipedia.org/wiki/Time_zone)"
-
-Sorry, Sprinto can't adjust for Adelaidians and other half-hour or quarter-hour deviants, so if you are a timezone deviant please just pretend you're anywhere else in the world when using the `at :<MM>` and `until :<MM>` parameters. If this is an actual major issue for your Discord server, please let me know.
--->
 
 ## See also
 

@@ -1,7 +1,7 @@
 ---
 title : "Less used"
-description: "Sprint commands you need less often: final, who, tare, rejoin, status, and undo and redo."
-lead: "Sprint commands you need less often: mark your count as final, change your starting count, see who's sprinting, and undo a change to your count."
+description: "Sprint commands you need less often: final, join to watch, who, tare, rejoin, status, and undo and redo."
+lead: "Sprint commands you need less often: mark your count as final, join a sprint to watch, change your starting count, see who's sprinting, and undo a change to your count."
 identifier: "misc-sprint"
 url: "docs/misc-sprint"
 ---
@@ -22,7 +22,7 @@ Mark yourself done without changing your word count. When time's up, Sprinto doe
 
 If you haven't joined, `/final` joins you with a starting count of 0 words and marks you done: `You have joined with 0 starting words and marked done.`
 
-In a chain, `/final` also takes you out of any later rounds you joined with `all` or `next`. See [Give a final count in a chain]({{<relref "chains" >}}#give-a-final-count-in-a-chain) on the Chain sprints page.
+In a chain, `/final` marks you done for the round you're in, and you stay in any later rounds you joined. To leave the later rounds too, use `/final no more`. See [Give a final count in a chain]({{<relref "chains" >}}#give-a-final-count-in-a-chain) on the Chain sprints page.
 
 ### Final _count_
 
@@ -47,7 +47,31 @@ Sprinto answers `Word count updated: 1,200 words (200 new). Marked done.`
 
 If you haven't joined, `/final 1200` joins you with a starting count of 1,200 words and 0 new words, and marks you done. To get credit for words you wrote, see [If you forgot to join]({{<relref "words" >}}#if-you-forgot-to-join).
 
-You can still change your word count after {{<slashembed name="final" >}}. In a single sprint, `/final` only tells Sprinto not to wait for you once everyone else's counts are in. A plain word count after `/final`, such as {{<slashembed name="words" key0="count" val0="1300" >}}, takes the final back: you're no longer marked done, and Sprinto waits for your count again. A [`tare`](#tare) does the same.
+You can still change your word count after {{<slashembed name="final" >}}. `/final` only tells Sprinto not to wait for you once everyone else's counts are in. A plain word count after `/final`, such as {{<slashembed name="words" key0="count" val0="1300" >}}, takes the final back: you're no longer marked done, and Sprinto waits for your count again. A [`tare`](#tare) does the same.
+
+### Join to watch
+
+{{<slash name="join" key0="word-count" val0="watch" >}}
+{{<alts>}}
+{{<atsprinto "join watch" >}}
+{{<atsprinto "spectate" >}}
+{{</alts>}}
+
+Join a sprint without writing. When time's up, nobody waits for a word count from you.
+
+{{< reply >}}
+You have joined to watch.
+{{< /reply >}}
+
+The 📣 Participants line in Sprinto's messages shows "(⚪ watching)" after your name. The scoreboard shows "⚪ watched", with no rank, and your pet isn't on it. The sprint isn't added to your [Past sprints]({{<relref "projects" >}}#add-past-sprints).
+
+Sprinto still mentions you when the sprint starts and at time's up, and signs you up for the next [pings]({{<relref "pingme" >}}), like anyone who joins. You can also vote if someone uses {{<slashembed name="cancel" >}}.
+
+To start writing after all, join with your starting count, such as {{<slashembed name="join" key0="word-count" val0="1200" >}}, or add a [to-do]({{<relref "todos" >}}). If you give a count with {{<slashembed name="words" >}} first, Sprinto counts all of those words as new, because you joined with a starting count of 0. From then on, the sprint waits for your final count at the end. A plain {{<slashembed name="join" >}}, with no number, keeps you watching.
+
+If you already have a word count or to-dos in the sprint, Sprinto refuses `/join watch`. Use {{<slashembed name="final" >}} to mark yourself done, or {{<slashembed name="leave" >}} to leave the sprint.
+
+In a chain, `/join watch` is for the round that's running, or for the next round if you use it during a break. For the later rounds, see [Stay in for the next round]({{<relref "chains" >}}#stay-in-for-the-next-round).
 
 ### who
 
@@ -55,10 +79,10 @@ You can still change your word count after {{<slashembed name="final" >}}. In a 
 List the people in the sprint in this channel. The reply uses display names, so nobody is pinged:
 
 {{< reply >}}
-Currently sprinting: Alice, Bob ❌
+Currently sprinting: Alice, Bob 🛑
 {{< /reply >}}
 
-A ❌ after a name means that person has voted ✅ to cancel the sprint in the vote that's open now. See [Vote to cancel]({{<relref "words" >}}#vote-to-cancel).
+A 🛑 after a name means that person has voted to cancel the sprint, in the vote that's open now. See [Vote to cancel]({{<relref "words" >}}#vote-to-cancel).
 
 If nobody has joined, Sprinto replies `No one has joined the sprint.`
 
@@ -143,11 +167,11 @@ Sorry, please use `/cancel` to call off a sprint. `/leave` to unjoin the sprint.
 {{<alts "Commands to use instead">}}
 {{<slash name="cancel" >}}
 End the sprint for everyone.
-Once writing has started and other people are in the sprint, {{<slashembed name="cancel" >}} starts a vote.
+When other people are in the sprint, {{<slashembed name="cancel" >}} starts a vote. If you started the sprint, you can cancel it without a vote until writing starts.
 
 {{<tag-mc>}}
 {{< slash name="cancel-please" >}}
-End the sprint for everyone at once, with no vote. Once writing has started and other people are in the sprint, you need a {{<role "@Sprint MC">}} or {{<role "@Sprint Admin">}} role, or the Administrator or Manage Server permission on the Discord server.
+End the sprint for everyone at once, with no vote. When other people are in the sprint, only a Sprint MC or Sprint Admin can use it. Until writing starts, the person who started the sprint can use it too.
 
 {{<slash name="leave" >}}
 Leave the sprint. The sprint carries on for everyone else.
@@ -185,5 +209,3 @@ You can undo up to 100 of your own changes in the sprint, one at a time. Making 
 Undoing a word count doesn't withdraw a vote to cancel.
 
 After the scoreboard is posted, `/undo` can't change that sprint. To fix your count then, use {{<slashembed name="late" >}}. If a new sprint or the next round of a chain is running, `/undo` acts on that one.
-
-<!-- | `/words reset`| Same as `/words 0 new` | -->

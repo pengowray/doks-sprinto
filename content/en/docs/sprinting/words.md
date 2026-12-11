@@ -22,7 +22,7 @@ The rest of this page covers other ways to join and give your count, fixing a co
 {{</alts>}}
 Join the sprint with a starting count of 0 words. You have to join your own sprint too.
 
-`/join` with no number always sets your starting count to 0, even if you're already in the sprint. If you're in the sprint with 10,000 starting words and use `/join` again, include the number: {{<slashembed name="join" key0="word-count" val0="10000" >}}. A comment in brackets isn't a number, so {{<atsprintoembed "join (back from tea)">}} also sets your starting count to 0.
+`/join` on its own always sets your starting count to 0, even if you're already in the sprint. If you're in the sprint with 10,000 starting words and use `/join` again, include the number: {{<slashembed name="join" key0="word-count" val0="10000" >}}. A comment in brackets isn't a number, so {{<atsprintoembed "join (back from tea)">}} also sets your starting count to 0.
 
 {{<slash name="join" key0="word-count" val0="10000" >}}
 {{<alts>}}
@@ -32,9 +32,14 @@ Join with a starting count of 10,000 words: the number of words already in your 
 
 Sprinto replies `You have joined with 10,000 starting words.`, or `You have rejoined with …` if you were already in the sprint. If you have a [companion pet]({{<relref "emojipet" >}}), the reply ends with your pet, such as `— with 🐢 Nugget`.
 
-As you type in the `/join` box, Sprinto suggests `0` and the count you finished on last time.
+As you type in the `/join` box, Sprinto suggests `0`, the count you finished on last time, and `same #none` and `same todos` when they apply. Type `#` to see your project codes.
 
-To join with something you're doing that isn't a word count, such as {{<slashembed name="join" key0="word-count" val0="todo washing up" >}}, see [To-dos]({{<relref "todos" >}}). To record your count for a project in Projects, add its project code, such as {{<slashembed name="join" key0="word-count" val0="1000 #moby.ch2" >}}: see [Projects]({{<relref "projects" >}}).
+To join with something you're doing that isn't a word count, such as {{<slashembed name="join" key0="word-count" val0="todo washing up" >}}, see [To-dos]({{<relref "todos" >}}).
+
+To record your count for a project in [Projects]({{<relref "projects" >}}), add its project code, such as {{<slashembed name="join" key0="word-count" val0="1000 #moby.ch2" >}}. The reply names the project: `You have joined with 1,000 starting words for Moby's Kicks / Chapter 2.`
+
+- With a project code and no number, such as {{<slashembed name="join" key0="word-count" val0="#moby.ch2" >}}, your starting count is the current total of the project or part.
+- If you join again with `/join` on its own or with only a number, your count is no longer recorded for the project. See [Join for no project]({{<relref "projects" >}}#no-project).
 
 {{<slash name="same" >}}
 {{<alts>}}
@@ -54,7 +59,9 @@ In any command that takes a word count, these words mean your last word count: `
 
 If you're already in the sprint, `/same` gives a word count: it sets your total to your last word count, the same as typing that number into {{<slashembed name="words">}}. If that total means more new words than the sprint has had time for, Sprinto asks which you meant (see [When Sprinto asks about a count](#when-sprinto-asks-about-a-count)). An adjustment is added to your current count in this sprint, so `/same +300` does the same as {{<slashembed name="words" key0="count" val0="+300" >}}.
 
-`/same` is only about word counts. To bring back the to-dos you didn't finish in your last sprint as well, use {{<slashembed name="same" key0="adjustment" val0="todos" >}}: see [Bring back unfinished to-dos]({{<relref "todos" >}}#bring-back-unfinished-to-dos). To repeat the last sprint, use `/sprint again` or `/sprint same`: see [Sprint (all options)]({{<relref "sprint" >}}). A `/same` at the end of a sprint command, such as `/sprint 20 /same`, starts the sprint and joins you with your last word count.
+If your last sprint was for a project or part in Projects, `/same` joins you for it again, and the reply names it: `You have joined with 500 starting words for Mars Trilogy.` To join at your last word count for no project, use {{<slashembed name="same" key0="adjustment" val0="#none" >}}. See [Join for the same project again]({{<relref "projects" >}}#same-project).
+
+`/same` doesn't bring back your to-dos. To bring back the to-dos you didn't finish in your last sprint, use {{<slashembed name="same" key0="adjustment" val0="todos" >}}: see [Bring back unfinished to-dos]({{<relref "todos" >}}#bring-back-unfinished-to-dos). To repeat the last sprint, use `/sprint again` or `/sprint same`: see [Sprint (all options)]({{<relref "sprint" >}}). A `/same` at the end of a sprint command, such as `/sprint 20 /same`, starts the sprint and joins you with your last word count.
 
 You can join after time's up. The reply says how long is left for word counts:
 
@@ -115,14 +122,14 @@ Sprinto asks before it accepts a word count that looks like a mistake:
 Sprinto shows what the number would mean, with a button for each choice:
 
 {{< reply >}}
-In this sprint, 50,000 total would mean 49,000 new words. Did you mean:
+A total of 50,000 words would mean 49,000 new words this sprint. Your starting count is 1,000 words. Did you mean:
 {{< /reply >}}
 {{< buttons >}}
 {{< button "/rejoin 50000 → started at 50,000 (0 new)" >}}
 {{< button "/words 50000 please → 50,000 words (49,000 new)" >}}
 {{< /buttons >}}
 
-If you had already given a word count in this sprint, a third button keeps the count you had.
+If you had already given a word count in this sprint, the question also says how far the total went up since that count. A third button keeps the count you had: `/words +0 → no change, keep 1,200 words (200 new)`.
 
 If the number is right, add `please`: {{<slashembed name="words" key0="count" val0="50000 please" >}}.
 
@@ -133,6 +140,7 @@ If the number is right, add `please`: {{<slashembed name="words" key0="count" va
 | You write | Sprinto reads it as |
 | --- | --- |
 | `1,200` or `1 200` | 1,200 |
+| `−50`, with the longer minus sign that phones and word processors often type | `-50` |
 | `fifty new`, `twenty` | 50 new, 20. Spelled-out numbers work for zero to ten, fifteen, and the tens up to sixty, but not for combined numbers such as "twenty five". |
 | `500ish`, `about 500` | 500. Sprinto reads the first number it finds. |
 | `none`, `nothing`, `nada` | `0 new` |
@@ -159,7 +167,9 @@ You can also paste Sprinto's reply back as your count. {{<atsprintoembed "words 
 
 To give a large total without Sprinto asking about it, say how many of the words are new. {{<atsprintoembed "words 50,000 words (250 new)">}} is accepted as it is: 250 new words, and a starting count of 49,750. Sprinto then checks only the new words, so Sprinto still asks about `100,000 words (50,000 new)`.
 
-A `#` on its own starts a note to yourself. Sprinto ignores everything after the `#` and doesn't repeat the note. A `#` joined to a number, such as `#20`, isn't a note.
+To add a note to yourself, type `//` and then the note, such as {{<slashembed name="words" key0="count" val0="900 // chapter done" >}}. Sprinto ignores everything after the `//` and doesn't repeat the note. A `#` with a space after it also starts a note, such as `/words 900 # chapter done`.
+
+A `#` joined to letters, such as `#moby.ch2`, is a [project code]({{<relref "projects" >}}#project-codes). A `#` at the end of the command, such as `/join 200 #`, means the project your last sprint was for.
 
 ## Typos
 
@@ -211,10 +221,10 @@ Sorry, a `deadline` of 90 minutes is too long. The maximum is 60 minutes after t
 
 `/cancel` ends the sprint at once in these cases:
 
-- before writing starts (during the join window, or during a break in a chain), even if other people have joined
-- after writing starts, if nobody else is in the sprint
+- nobody else is in the sprint
+- you started the sprint, and writing hasn't begun: it's the join window, or a break in a chain
 
-Once writing has started and other people are in the sprint, `/cancel` starts a vote. See [Vote to cancel](#vote-to-cancel).
+Otherwise, `/cancel` starts a vote. See [Vote to cancel](#vote-to-cancel). If other people are in the sprint and you aren't, you can't cancel it.
 
 If Sprinto misread your {{< slashembed name="sprint" >}} command, cancel the sprint and start again.
 
@@ -229,27 +239,28 @@ On a [locked sprint]({{<relref "admin-sprint" >}}#sprint-lock), only a {{<role "
 
 ### Vote to cancel
 
-Once writing has started and other people are in the sprint, `/cancel` starts a 2-minute vote. Sprinto posts a vote message with ✅ and ❌ buttons, and your `/cancel` counts as the first ✅. The message names you but doesn't ping anyone.
+When `/cancel` starts a vote, Sprinto posts a message with two buttons: 🛑 to cancel, and ✍️ to keep writing. Your `/cancel` counts as the first 🛑. The message names you but doesn't ping anyone.
 
 {{< reply >}}
-{{< mention "alex" >}} wants to cancel the sprint. Voting closes in 2 minutes.
+{{< mention "alex" >}} wants to cancel the sprint. Vote 🛑 to cancel the sprint or ✍️ to keep writing. Voting closes in 2 minutes.
 {{< /reply >}}
 {{< buttons >}}
-{{< button "✅ 1" >}}
-{{< button "❌ 0" >}}
+{{< button "🛑 1" >}}
+{{< button "✍️ 0" >}}
 {{< /buttons >}}
 
 The sprint is cancelled if both of these are true when the vote closes:
 
-- There are at least twice as many ✅ votes as ❌ votes.
-- At least a quarter of the people in the sprint voted ✅ (rounded up, and at least 1 person).
+- There are at least twice as many 🛑 votes as ✍️ votes.
+- At least a quarter of the people in the sprint voted 🛑 (rounded up, and at least 1 person).
 
-People who don't vote aren't counted for either side. For example, in a sprint of 8 people, 2 ✅ and 1 ❌ passes, but 3 ✅ and 2 ❌ doesn't.
+People who don't vote aren't counted for either side. For example, in a sprint of 8 people, 2 🛑 and 1 ✍️ passes, but 3 🛑 and 2 ✍️ doesn't. In a sprint of 4 people or fewer, your own `/cancel` is enough if nobody votes ✍️.
 
-- The vote closes after 2 minutes, or as soon as everyone in the sprint has voted.
-- Only people in the sprint can vote. If you leave the sprint, your vote is removed.
-- If you use `/cancel` again while the vote is open, it counts as ✅, or changes your ❌ to ✅. Only you see the reply.
-- A {{<role "@Sprint MC">}} can decide the vote, even if they aren't in the sprint: ✅ cancels the sprint at once, and ❌ ends the vote and the sprint continues.
+- The vote lasts 2 minutes, or 1 minute if it starts before writing does or in the first minute of writing. It closes early when the votes still to come can't change the result.
+- Only people in the sprint can vote, including people who [joined to watch]({{<relref "misc-sprint" >}}#join-to-watch). You can change your vote until the vote closes. If you leave the sprint, your vote is removed.
+- If you use `/cancel` again while the vote is open, it counts as 🛑, or changes your ✍️ to 🛑. Only you see the reply.
+- The [Focus Lounge]({{<relref "focus-lounge" >}}) shows the same vote, with the same two buttons.
+- A {{<role "@Sprint MC">}} can decide the vote, even if they aren't in the sprint: 🛑 cancels the sprint at once, and ✍️ ends the vote and the sprint continues.
 - After a vote fails, nobody can start another vote for 5 minutes. A Sprint MC can still use [/cancel-please](#force-cancel).
 - If the sprint or chain round ends before the vote closes, the vote closes too.
 
@@ -257,13 +268,15 @@ When the vote closes, the vote message changes to show the result:
 
 | Result | The vote message then reads |
 | --- | --- |
-| Passed | `@alex asked to cancel the sprint. The vote passed. ✅ 3 ❌ 1` |
-| Didn't pass | `@alex asked to cancel the sprint. The vote didn't pass, so the sprint continues. ✅ 1 ❌ 2` |
-| A Sprint MC pressed ✅ | `@alex asked to cancel the sprint. Sprint MC @kit cancelled the sprint.` |
-| A Sprint MC pressed ❌ | `@alex asked to cancel the sprint. Sprint MC @kit ended the vote, so the sprint continues.` |
+| Passed | `@alex asked to cancel the sprint. The vote passed.` |
+| Didn't pass | `@alex asked to cancel the sprint. The vote didn't pass, so the sprint continues.` |
+| A Sprint MC pressed 🛑 | `@alex asked to cancel the sprint. Sprint MC @kit cancelled the sprint.` |
+| A Sprint MC pressed ✍️ | `@alex asked to cancel the sprint. Sprint MC @kit ended the vote, so the sprint continues.` |
 | The sprint ended first | `@alex asked to cancel the sprint. The sprint ended before the vote closed.` |
 
-In {{<atsprintoembed "who" >}}, a ❌ after a name means that person has voted ✅ to cancel in the open vote.
+If the vote passed or didn't pass, the next line gives the votes, such as `Votes: 🛑 3 to cancel, ✍️ 1 to keep writing`.
+
+In {{<atsprintoembed "who" >}}, a 🛑 after a name means that person has voted to cancel in the open vote.
 
 ## Force cancel
 
@@ -279,7 +292,7 @@ In {{<atsprintoembed "who" >}}, a ❌ after a name means that person has voted �
 
 End the sprint at once, with no vote, however many people have joined.
 
-Before writing starts, or when nobody else is in the sprint, anyone can use `/cancel-please`. Once writing has started with other people in the sprint, only a {{<role "@Sprint MC">}} can use it.
+A {{<role "@Sprint MC">}} can use `/cancel-please` at any time. Anyone else can use it only where [`/cancel`](#cancel) would end the sprint at once.
 
 ## What Sprinto posts
 
@@ -356,17 +369,6 @@ All word counts are in! Results shortly.
 {{< /reply >}}
 
 Once everyone still in the sprint has given their count or marked themselves done, Sprinto stops waiting and posts the scoreboard about 12 seconds later. Leaving with {{<slashembed name="leave" >}} also counts as done, so if the last person Sprinto was waiting for leaves, Sprinto posts the scoreboard. A sprint started with `noff` always waits the full time for word counts. See [sprint flags]({{<relref "sprint" >}}#sprint-flags).
-
-<!--
-### Nobody in it.
-
-{{< reply >}}
-🏆 **CONGRATS EVERYONE!**
-That's all, folks. /sprint to start another. (No one joined)
-{{< /reply >}}
-
-This is how a sprint ends when there's no one in it at the end, whether nobody joined or everybody left. There's no scoreboard. `That's all, folks.` is one of a handful of sign-offs, picked at random.
--->
 
 ### The scoreboard
 

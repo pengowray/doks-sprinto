@@ -43,26 +43,29 @@ In a sprint channel, Sprinto needs two permissions: **View Channel** and **Send 
 
 To check, run {{<slashembed name="settings channel">}} in your sprint channel. At the bottom of the panel, under "**My permissions in this channel:**", View Channel and Send Messages are each marked ✅ or ❌. Anyone can look.
 
-Running {{<slashembed name="sprint">}} also tells you whether Sprinto can post. If Sprinto can't post in the channel, you get this reply, which only you can see:
+Running {{<slashembed name="sprint">}} also tells you whether Sprinto can post. If Sprinto can't post in the channel, the sprint doesn't start, and you get a reply that names the missing permission. Only you can see it:
 
 {{< reply ephemeral="1" >}}
-Sorry, I can't post in this channel. Please give me the **View Channel** and **Send Messages** permissions here, then start the sprint again.
+Sorry, I don't have the **Send Messages** permission in this channel, so I can't start the sprint. Once a server admin gives me that permission in this channel, start the sprint again.
 {{< /reply >}}
 
 Whichever way you check, fix a missing permission in the channel's permission settings.
 
-## Roles you create yourself
+## Let other people manage sprints
 
-Two roles give people extra powers over sprints:
+Two kinds of role give people extra powers over sprints:
 
-* {{<role "@Sprint MC">}} can force-cancel a sprint, move a stuck sprint on to its next step, and run locked sprints that only a Sprint MC can cancel.
-* {{<role "@Sprint Admin">}} can do everything a Sprint MC can, and change Sprinto's settings.
-
-Sprinto never creates these roles. You make them yourself, like any other Discord role, and he recognises them **by name**. Capitalisation doesn't matter, the space in the name is optional, and plurals work, so {{<role "@Sprint MC">}}, {{<role "@sprintmcs">}} and {{<role "@Sprinto MC">}} all count as the Sprint MC role. Other names don't count: a role named "Sprint MC Team" isn't a Sprint MC role.
+* A **Sprint MC** can cancel a sprint without a vote, start a waiting sprint early, move a stuck sprint on to its next step, and run locked sprints that only a Sprint MC can cancel.
+* A **Sprint Admin** can do everything a Sprint MC can, and change Sprinto's settings.
 
 The server owner and anyone with the Administrator or Manage Server permission are already Sprint Admins, and so Sprint MCs too. On a small server you may not need either role at all.
 
-Full detail is on the [Admin commands]({{< relref "admin" >}}) page.
+There are two ways to give other people these powers:
+
+* **Choose a role your server already has.** Run {{<slashembed name="settings roles">}}, pick **Sprint MC** or **Sprint Admin** from the drop-down, then pick the role.
+* **Create a role with a name Sprinto recognises**, such as {{<role "@Sprint MC">}} or {{<role "@Sprint Admin">}}. Then there's nothing to set in Sprinto. Capitalisation doesn't matter, the space in the name is optional, and plurals work, so {{<role "@sprintmcs">}} and {{<role "@Sprinto MC">}} also count as Sprint MC roles. A role with another name, such as "Sprint MC Team", counts only if you choose it in `/settings roles`.
+
+Sprinto never creates these roles. Full detail is on the [Admin commands]({{< relref "admin" >}}) page.
 
 ## Optional configuration
 
@@ -77,6 +80,8 @@ All of these are optional and all of them can be changed later.
 On a large server with many users, you might want to restrict where sprints can be run.
 
 An empty list of sprint channels means sprints work anywhere. The list is empty by default. More at [Sprint channels]({{< relref "whitelist" >}}).
+
+To choose who can start and join sprints as well as where, use Discord's own settings: see [Limit who can start and join sprints]({{< relref "troubleshooting" >}}#limit-who-can-start-and-join-sprints).
 
 ### Ping people who are interested in sprints when sprints are happening
 
@@ -188,7 +193,7 @@ Set any of them with {{<slashembed name="settings channel">}} or {{<slashembed n
 
 * **Rename Sprinto.** Give him a thematically suitable nickname on your server, such as Sir Sprinto Esquire. (Right-click on Sprinto and choose "Change Nickname".) Most of his messages still call him "Sprinto".
 * **Move him up the members list.** In Server Settings > Roles, drag the _Sprinto_ role up as high as you're comfortable, so people can find him.
-* **Keep other bots out of the sprint channel.** If other bots have similar commands which may confuse or trip up sprinters, remove those bots' permissions in your sprinting channels. You can also do the reverse, and remove permission to use Sprinto's commands in your other channels.
+* **Keep other bots out of the sprint channel.** If other bots have similar commands which may confuse or trip up sprinters, remove those bots' permissions in your sprinting channels. You can also do the reverse, and remove permission to use Sprinto's commands in your other channels, under **Server Settings > Integrations > Sprinto**.
 * **Plug your writing server** in the #plug-your-writing-server channel on Sprinto's [support server](https://discord.gg/TZJ8YVU). Remember to use a permalink if you want people to find your server.
 
 ## See also

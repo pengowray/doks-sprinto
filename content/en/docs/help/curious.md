@@ -23,7 +23,7 @@ Check how quickly Sprinto and Discord are responding. `/ping` shows a card that 
 - How many commands and button clicks Sprinto answered and missed, such as `Commands and clicks in the last 2 hours: 1,204 answered, 3 missed (0.2%).`
 - The commands for changing your pings, such as {{<slashembed name="pingme" >}} and {{<slashembed name="forgetme" >}}, for anyone who typed `/ping` looking for `/pingme`.
 
-The count of missed commands covers the last 2 hours if anything was missed in them. Otherwise it covers the last day if anything was missed that day, and otherwise the last week.
+The count of missed commands covers the last 2 hours if anything was missed in them. Otherwise it covers the last 24 hours if anything was missed in them, and otherwise the last 7 days.
 
 When Discord's status page reports an incident, the card also says so, such as `Discord is reporting an issue: "Elevated API errors". More at https://status.discord.com`
 
@@ -112,14 +112,14 @@ Get instructions for setting up the {{< role "@Sprint MC" >}} role:
 To give someone sprint-MC powers (like `lock`), create a role named exactly `Sprint MC` and assign it to them. `Sprint Admin` works the same way for settings powers.
 {{< /reply >}}
 
-For more, see [Admin commands]({{<relref "admin" >}}).
+You don't have to create a role. With {{<slashembed name="settings roles" >}}, a Sprint Admin can make any role the server already has a Sprint MC role. See [Admin commands]({{<relref "admin" >}}).
 
 ### create / refresh active role
 
 {{<slash name="create-active-role" >}}
 {{<slash name="refresh-active-role" >}}
 
-`/create-active-role` sets up the {{< role "@Active Sprinters" >}} role on your server. `/refresh-active-role` moves people in and out of the role, in case it's out of date. Both need the **Manage Roles** permission, or a {{< role "@Sprint Admin" >}} role. For more about the role, see [ActiveSprinter]({{< relref "ActiveSprinter" >}}).
+`/create-active-role` sets up the {{< role "@Active Sprinters" >}} role on your server. `/refresh-active-role` moves people in and out of the role, in case it's out of date. To use either command, you need the **Manage Roles** permission or to be a [Sprint Admin]({{<relref "admin" >}}). For more about the role, see [ActiveSprinter]({{< relref "ActiveSprinter" >}}).
 
 ### prefix
 

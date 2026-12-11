@@ -35,7 +35,7 @@ A Ko-fi payment gives you a companion seat for a number of days that depends on 
 
 Press the **companion seat** button in {{<slashembed name="pets">}} to see which pet is in your seat and what kind of seat you have. The lines it shows are listed on the Pets page, under [Your seat's details]({{<relref "emojipet" >}}#your-seats-details).
 
-In the last 7 days of your seat, the /pets panel also shows the date your seat ends: "Your companion seat lasts until 12 November."
+In the last 7 days of your seat, the /pets panel also shows the date your seat ends: "Your companion seat lasts through 12 November 2026."
 
 ## When your seat runs out
 

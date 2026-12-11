@@ -21,7 +21,7 @@ If you're having trouble, here are some tips. Sections 1 to 3 are for everyone. 
 {{<atsprinto "sprint 30" >}}
 (Starts a 30-minute sprint. Example of using Sprinto without the slash command)
 
-- The exceptions: `/redeem`, `/create-active-role`, `/refresh-active-role` and the right-click **Clean up these results** entry have no `@Sprinto` form. `@Sprinto pets` and `@Sprinto settings` on its own answer with the slash command to use, because those panels need buttons. Changing a setting by text still works, for example `@Sprinto settings quotes off`.
+- The exceptions: `/lounge`, `/redeem`, `/create-active-role` and `/refresh-active-role` have no `@Sprinto` form. `@Sprinto pets` and `@Sprinto settings` on its own answer with the slash command to use, because those panels need buttons. Changing a setting by text still works, for example `@Sprinto settings quotes off`.
 
 - If there's a Discord role named `@Sprinto` you might accidentally mention it instead of `@Sprinto` the bot. Check you didn't mention a role.
 
@@ -120,6 +120,8 @@ While Discord's status page reports an incident, Sprinto may add a line under a 
 **Discord status:** "Elevated API Errors". More at <https://status.discord.com>
 {{< /reply >}}
 
+Sprinto doesn't mention incidents about voice, billing and similar parts of Discord, or incidents that Discord marks as having no impact.
+
 ### Check response times with /ping
 
 {{<slashembed name="ping">}} (or {{<atsprintoembed "ping">}}) shows how fast Sprinto and Discord are responding. Only you see the reply to `/ping`. It shows:
@@ -131,16 +133,16 @@ While Discord's status page reports an incident, Sprinto may add a line under a 
 - Any incident open on Discord's status page.
 - Links to the ping commands, in case you meant `/pingme`: "Change your pings: /pingme /forgetme /pings-status /sneak-away" and "Always or never: /pings-always /pings-never".
 
-The count of answered and missed commands covers the last 2 hours if Sprinto missed any in that time, otherwise the last day, otherwise the last week.
+The count of answered and missed commands covers the last 2 hours if Sprinto missed any in that time, otherwise the last 24 hours, otherwise the last 7 days.
 
 ## For admins
 
 - Some of Sprinto's permissions have been reset in the past (for example, in early September 2022). Try re-adding Sprinto to your server to fix permission problems (you do **not** need to kick him first). From Sprinto's profile, click **Add App**.
 
-- If Sprinto isn't starting sprints in a channel, check that Sprinto has **View Channel** and **Send Messages** there. In a thread, Sprinto needs **Send Messages in Threads** in place of Send Messages. When Sprinto can't post, `/sprint` answers with a note only you can see. `@Sprinto sprint` gets no answer at all.
+- If Sprinto isn't starting sprints in a channel, check that Sprinto has **View Channel** and **Send Messages** there. In a thread, Sprinto needs **Send Messages in Threads** in place of Send Messages. When Sprinto can't post, no sprint starts. `/sprint` answers with a note that names the missing permission, and only you can see it. `@Sprinto sprint` gets no answer at all.
 
 {{< reply ephemeral="1" >}}
-Sorry, I can't post in this channel. Please give me the **View Channel** and **Send Messages** permissions here, then start the sprint again.
+Sorry, I don't have the **Send Messages** permission in this channel, so I can't start the sprint. Once a server admin gives me that permission in this channel, start the sprint again.
 {{< /reply >}}
 
 - To check Sprinto's permissions in a channel, run {{<slashembed name="settings channel">}} there. The panel ends with **My permissions in this channel:** and a ✅ or ❌ for View Channel and Send Messages.
@@ -149,9 +151,9 @@ Sorry, I can't post in this channel. Please give me the **View Channel** and **S
 
 - If users can't see the slash command menus, check they have **Use Application Commands** permission (can be set per-channel or per-role).
 
-- Sprinto's commands also have permissions under **Server Settings > Integrations > Sprinto > Manage**.
+- If Sprinto says that someone can't start or join sprints in a channel, see [Limit who can start and join sprints](#limit-who-can-start-and-join-sprints).
 
-- For completeness: under **Server Settings > Roles**, there are also permissions under **Sprinto's role** (“This role is managed by an integration: Sprinto”). Sprinto doesn't need special role permissions, except it needs **Manage Roles** if you're using an {{<role "@Active Sprinters">}} role (set up with `/create-active-role`<!--, kept in sync with `/refresh-active-role`-->) that you want Sprinto to manage. Without Manage Roles, `/create-active-role` replies: "Sorry, I couldn't create the role. I probably need the **Manage Roles** permission. Grant it and try again."
+- For completeness: under **Server Settings > Roles**, there are also permissions under **Sprinto's role** (“This role is managed by an integration: Sprinto”). Sprinto doesn't need special role permissions, except it needs **Manage Roles** if you're using an {{<role "@Active Sprinters">}} role (set up with `/create-active-role`) that you want Sprinto to manage. Without Manage Roles, `/create-active-role` replies: "Sorry, I couldn't create the role. I probably need the **Manage Roles** permission. Grant it and try again."
 
 Thanks for your patience and support.
 
@@ -161,9 +163,29 @@ Thanks for your patience and support.
 - **Check Sprinto can send messages in the channels you want to run sprints.**
 - If Sprinto appears stuck on “Sending command...” for more than ~10 seconds, that's usually a Discord hangup. Check your internet connection and restart Discord.
 - You can manage Sprinto in the **Integrations** section of your **Server Settings** Note: this isn't available on Discord mobile.
-- Everyone you want to be able to use Sprinto needs **Use Application Commands** permission. Role locking can cause issues.
+- To use Sprinto's slash commands, people need the **Use Application Commands** permission. Role locking can cause issues.
 
 Discord required bots to switch to slash commands. Sprinto needed a surprising amount of work to keep working with the new system, and it's still a work in progress. Some less common commands work only with `@Sprinto`, for example `@Sprinto tare 1000`, `@Sprinto who`, `@Sprinto roll 2d6` and `@Sprinto last one`.
+
+### Limit who can start and join sprints
+
+In **Server Settings > Integrations > Sprinto**, you can choose who can use each slash command, and in which channels. For `/sprint` and `/join`, Sprinto applies your choice to every way of starting or joining a sprint: `@Sprinto` commands, buttons and the Focus Lounge too. Giving a word count without joining first also counts as joining.
+
+Someone who isn't allowed gets a reply like one of these:
+
+{{< reply >}}
+Sorry, only people allowed to use /sprint in this channel can start sprints.
+{{< /reply >}}
+
+{{< reply >}}
+Sorry, only people allowed to use /join in this channel can join sprints.
+{{< /reply >}}
+
+- The server owner and anyone with the Administrator permission are always allowed. The Manage Server permission and the Sprint MC and Sprint Admin roles aren't enough.
+- Someone who's already in a sprint can always give their word count.
+- A thread uses the settings of the channel it's in.
+
+If you only want to limit which channels sprints run in, use [sprint channels]({{<relref "whitelist" >}}).
 
 ## History
 
