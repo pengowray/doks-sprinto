@@ -133,6 +133,15 @@ Added on 2026-12-11:
 - [ ] **Discord's Use Activities permission:** nobody has tried whether turning it off stops the Focus Lounge from opening. If it does, add a line to "If something goes wrong" on the Focus Lounge page.
 - [ ] **Screenshots that would help most:** the Focus Lounge during Focus time, the join card, a vote to cancel, `/settings roles`, a pet's card in `/pets`, and Past sprints.
 
+## After the bot release that follows v1.89 (added 2026-12-12)
+
+The bot's `main` has these fixes, and v1.89 doesn't. Change the pages when they are live:
+
+- [ ] `docs/sprinting/sprint.md`, the row about notes (`20 in 2 // starts in two minutes`): `#20` starts a 20-minute sprint. `#3 20` is still refused.
+- [ ] `docs/sprinting/todos.md`: take out the four typed forms (`@Sprinto todo-progress`, `progress`, `taskdone`, `task-progress`). They only tell the writer to use `/todo-progress`. In v1.89 they have no buttons, and they post the name of a lone to-do to the channel, so this can also go sooner.
+- [ ] `docs/help/curious.md`, `sprintmc`: replace the quoted reply with the new one, and cut the paragraph under it about `/settings roles`, which the reply now covers.
+- [ ] `docs/help/emojipet.md`, "While you're in a sprint": the buttons are greyed out with no companion too, and on the website and in the Focus Lounge.
+
 ## Settled 2026-09-30
 
 - [x] Patreon sync is running on the live bot.
