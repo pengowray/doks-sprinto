@@ -3,7 +3,7 @@ title: "Privacy Policy"
 description: "Policies regarding the collection, use, and disclosure of Personal Information"
 url: "/privacy"
 date: 2024-06-10T19:00:18+10:00
-lastmod: 2026-09-29T12:00:00+10:00
+lastmod: 2026-12-11T12:00:00+11:00
 draft: false
 images: []
 ---
@@ -55,6 +55,8 @@ Data I collect when you use Sprinto:
 - **Scoreboards**: for each scoreboard Sprinto posts, its message ID, its emoji theme, the quote shown on it, and which writers on it were supporters. Used to update or clean up a posted scoreboard later.
 - **Ping lists**: for each channel, who is signed up to be pinged at the start of sprints, for how many sprints or always, and when each person was last pinged. Sprinto checks with Discord whether the people on a ping list are still in the server, and takes anyone who has left off the list.
 - **Tasks** (closed beta, in some servers): when you join a sprint with a task, such as `/join todo washing up`, Sprinto stores the task label (up to 20 characters, shown on the scoreboard), any private detail you add after a colon (never posted), folder names, goals and progress, and a record of each task in each sprint.
+- **Your Discord roles, during a challenge** (closed beta, in some servers): A challenge adds up the word counts from a server's sprints between two dates. Its teams are Discord roles, picked by a Sprint Planner or an admin of the server. If a challenge has teams and you give a word count in one of its sprints, Sprinto reads your roles in that server from Discord after the sprint, to count your words for your team. If Discord has never answered about your roles, Sprinto asks again every 15 minutes until the results are final. If you have no team role, or two or more, Sprinto reads your roles again every 15 minutes and after each change to the challenge, until the challenge ends. If the teams are picked after the challenge's start date, or its dates are changed, Sprinto also reads the roles of everyone who had already given a word count in a sprint that is now in the challenge. Sprinto stores your user ID, the IDs of all your roles in that server, when it read them, and whether you were still in the server. Until the results are final, Sprint Planners and admins of the server can see the names of writers who have no team role, and of writers who have two or more, with those roles.
+- **How long your Discord roles are kept**: Sprinto keeps the IDs of all your roles in that server until the challenge's results are final. It then deletes all of them except the challenge's team roles. Until the challenge is deleted, Sprinto keeps your user ID, the team roles you had, when it read them, and whether you were in the server. Results become final on the second day after the challenge's last day, or on the second day after the challenge was last changed, if that is later. If a sprint is still running then, it can take up to 48 hours more. A challenge lasts up to 92 days. The results have each team's total words and its number of writers and sprints, without names or user IDs. Deleting a challenge also deletes its results and everything Sprinto stored about your roles for it.
 - **Feedback**: `/feedback` posts your message anonymously on the support server. Sprinto stores your message, who sent it, the server and channel it was sent from, the message IDs, and my reply, so that my reply can reach you.
 - **Moderation records**: when a Sprint Admin uses **Clean up these results** to take a task label off a posted scoreboard, Sprinto stores the old label, the new label, whose task it was, and who removed it. Only I can see these records. When a Sprint Admin takes a quote off a scoreboard, Sprinto stores who removed it, the server, and the quote. When someone reports a quote, Sprinto stores who reported it, the server, channel and message, the reason they picked, and any note they added.
 - **Servers**: once a day, for each server Sprinto is in, the server ID and name, Discord's approximate member count, the number of channels, the server owner's user ID, and when Sprinto joined the server. Used to identify which servers Sprinto is in.
@@ -209,4 +211,4 @@ Names and email addresses of Patreon and Ko-fi supporters are stored, as describ
 
 If you have any questions about this Privacy Policy, You can contact me: privacy@sprintobot.com or ask @pengowray on Sprinto's Support Server.
 
-Effective Date: _29 September 2026_
+Effective Date: _11 December 2026_
