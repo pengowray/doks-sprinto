@@ -75,9 +75,15 @@ Below the totals, one line in italics says whether this pet will sprint with you
 | **Rename…** | Change the pet's name. See [Names](#names). |
 | **Hibernate** | Turn the pet into an egg. See [Hibernate and eggs](#hibernate-and-eggs). |
 
-When a pet's card is open, clicking that pet's button again also activates them, or sets them inactive if they're already your companion.
+When a pet's card is open, clicking that pet's button again also activates them, or sets them inactive if they're already your companion, except while you're in a sprint.
 
-**While you're in a sprint** with your companion, you can't change your companion until the sprint's word counts are in. Your companion's buttons are greyed out, except **♥**. On your other pets, only **Activate (for sprints)** is greyed out: you can still rename them, change their look or hibernate them. If you try to change your companion anyway, Sprinto answers "Sorry, your companion can't be changed while you're in a sprint. Try again after the sprint's word counts are in."
+**While you're in a sprint**, you can't change your companion. You're in a sprint from the moment a sprint you've joined starts, in any server, until its word counts are in.
+
+- Your companion's buttons are grayed out, except **♥**.
+- On your other pets, or on every pet if you have no companion, only **Activate (for sprints)** is grayed out. You can still rename them, change their look or hibernate them.
+- In [your seat's details](#your-seats-details), **Set inactive** is grayed out.
+
+The same buttons are grayed out in the Focus Lounge and at app.sprintobot.com, where **Edit look & name…** takes the place of **Appearance…** and **Rename…**. If you try to change your companion anyway, Sprinto answers "Sorry, your companion can't be changed while you're in a sprint. Try again after the sprint's word counts are in."
 
 ### Kinds of pet
 

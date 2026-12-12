@@ -53,7 +53,7 @@ Pick a suggestion to put it in the box, or send what you typed.
 | `20 in 1 ?` or `20 in 1 help` | Only you see the answer: up to 3 one-line explanations, starting with the option just before the `?` (here, `in`), then a link to this page. No sprint starts. |
 | `?` | Sprinto answers with a link to this page. |
 | `20 in 5?` | The sprint starts. A `?` with no space before it isn't a question. |
-| `20 in 2 // starts in two minutes` | Starts `20 in 2`. A `//` with a space on each side starts a note to yourself, and Sprinto ignores everything after it. A `#` with a space on each side also starts a note. `#20`, with no space, isn't a note, and Sprinto refuses it: type `20`. |
+| `20 in 2 // starts in two minutes` | Starts `20 in 2`. A `//` with a space on each side starts a note to yourself, and Sprinto ignores everything after it. A `#` with a space on each side also starts a note. `#20`, with no space, at the start of the command is the same as `20`, so `#20 in 5` starts `20 in 5`. If something else in the command could be the length, as in `#3 20`, Sprinto refuses it: "Sorry, I couldn't understand `#3` in those sprint options." `#3 (20 min)` is refused too. Later in the command, a `#` joined to a number or word, such as `20 #2` or `20 #amwriting`, is refused. |
 | `20 (let's go team)` | Starts a 20-minute sprint and posts the text in brackets, in bold, with the sprint's announcement. Square brackets work too. Brackets inside a `//` note aren't posted. |
 
 Sprinto ignores small joining words, so `starting in 8`, `run for 30 minutes` and `start a 30 minute sprint` all work. Quote marks around a pasted command are ignored, and so is a pasted `options:` label.
@@ -708,7 +708,7 @@ To start a sprint and [watch it without writing]({{<relref "misc-sprint" >}}#joi
 | `noff` | "No fast finish" — wait the full `endtime` for final word counts before posting the scoreboard, even if everyone has reported. Synonyms: `no ff`, `no fast finish` |
 | `ff` | Allow the fast finish, even if this channel's settings turn it off: the scoreboard is posted about 12 seconds after everyone has reported. Synonym: `fast finish` |
 | `vff` | Very fast finish: the scoreboard is posted about 5 seconds after everyone has reported, with no message first. Synonyms: `vf`, `very fast finish` |
-| `no bell` | Turn off all chimes for this sprint. See [chimes](#chimes). Synonyms: almost any way of saying it, such as `no chime`, `no bells`, `nobell`, `zero chimes`, `without any bells`, `chime none`, `chime off`. `chime 0` also turns chimes off. |
+| `no chime` | Turn off all chimes for this sprint. See [chimes](#chimes). Synonyms: almost any way of saying it, such as `no bell`, `no chimes`, `nochime`, `no bells`, `nobell`, `zero chimes`, `without any bells`, `chime none`, `chime off`, `bell off`. `chime 0` and `bell 0` also turn chimes off. |
 | `please` | Raise some of Sprinto's limits, such as the longest sprint (up to 2 hours). See [Limits](#limits). Synonyms: `pls`, `thanks`, `danke`, and a long list of other polite (and impolite) phrasings |
 | `lock` | Lock the sprint, so only a Sprint MC can cancel it. Only a Sprint MC can use `lock`. Synonyms: `locked`, `nocancel`, `no cancel`, `uncancellable`. See: [sprint admin commands]({{< relref "admin-sprint" >}}) |
 | `clear defaults` | Leave out this channel's and server's default options. See [Channel and server defaults](#channel-and-server-defaults). Synonyms: `no defaults`, `ignore defaults`, `without defaults` |
@@ -765,11 +765,11 @@ Chimes can be part of a channel's or server's default sprint. Typing any `chime`
 
 `marathon` and `megathon` set a chime at halfway.
 
-{{<slash name="sprint" key0="options" val0="for 30 no bell" >}}
+{{<slash name="sprint" key0="options" val0="for 30 no chime" >}}
 
 This runs a 30-minute sprint with chimes turned off, even if this channel's default sprint has some.
 
-{{<slash name="sprint" key0="options" val0="marathon no bell" >}}
+{{<slash name="sprint" key0="options" val0="marathon no chime" >}}
 
 This runs a marathon sprint (60 minutes) with the halfway chime turned off.
 
@@ -834,17 +834,16 @@ If you're already writing in the round, `/join all` keeps the word count you're 
 
 You can join during a break. The invitation to join is posted in the last minute of the break.
 
-Sprinto doesn't take you out of a chain if you miss rounds. You can {{<slashembed name="leave" >}} any time.
+Sprinto doesn't take you out of a chain if you miss rounds. You can {{<slashembed name="leave" >}} any time. To leave the later rounds and stay in the round that is running, use {{<atsprintoembed "no more">}}.
 
 ### Stopping a chain early
 
-{{<slash name="sprint" key0="options" val0="last one" >}}
+{{<slash name="sprint" key0="options" val0="last round" >}}
 {{<alts "Synonyms" >}}
-{{<atsprinto "no more" >}}
+{{<atsprinto "last one" >}}
 {{<atsprinto "stop after this" >}}
 {{<atsprinto "wrap up" >}}
 {{<atsprinto "end chain" >}}
-{{<atsprinto "last round" >}}
 {{</alts>}}
 
 The running round finishes as usual, and no more rounds start. Only the sprinter who started the chain, or a {{<role "@Sprint MC">}}, can stop a chain early. To stop the running round as well, use {{<slashembed name="cancel" >}}.

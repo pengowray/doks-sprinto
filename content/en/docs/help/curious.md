@@ -106,13 +106,16 @@ None of these have a slash command. Type `donate` exactly: Sprinto doesn't corre
 
 {{<atsprinto "sprintmc" >}}
 
-Get instructions for setting up the {{< role "@Sprint MC" >}} role:
+See what the {{< role "@Sprint MC" >}} and {{< role "@Sprint Admin" >}} roles can do, and how to set them up:
 
 {{< reply >}}
-To give someone sprint-MC powers (like `lock`), create a role named exactly `Sprint MC` and assign it to them. `Sprint Admin` works the same way for settings powers.
+By default, anyone can start a sprint, with or without a role.
+**Sprint MC**: can cancel sprints without a vote, lock them so only MCs can cancel, and start them early.
+**Sprint Admin**: can do everything a Sprint MC can, plus change Sprinto's settings for this server.
+To give someone these permissions, create a role named exactly `Sprint MC` or `Sprint Admin` and assign it to them. To use an existing role instead, a server admin can choose it with `/settings roles`.
 {{< /reply >}}
 
-You don't have to create a role. With {{<slashembed name="settings roles" >}}, a Sprint Admin can make any role the server already has a Sprint MC role. See [Admin commands]({{<relref "admin" >}}).
+For more about these roles, see [Admin commands]({{<relref "admin" >}}).
 
 ### create / refresh active role
 

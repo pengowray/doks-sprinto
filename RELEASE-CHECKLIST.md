@@ -136,19 +136,23 @@ Added on 2026-12-11:
 
 ## After the bot release that follows v1.89 (added 2026-12-12)
 
+**Done on `rust-release` on 2026-12-12, for bot v1.90 (built, not yet deployed). Merge to `master` only after v1.90 is live**, then tag the publish. The edits also cover `whats-new.md`, `words.md`, `misc-sprint.md`, `troubleshooting.md` and "grayed out" spelling on three pages.
+
+- [ ] When the owner turns on automatic Patreon requests (admin /news page), the **Patreon requests** row in `docs/help/settings.md` should mention them too. It now names only news updates.
+
 The bot's `main` has these fixes, and v1.89 doesn't. Change the pages when they are live:
 
-- [ ] `docs/sprinting/sprint.md`, the row about notes (`20 in 2 // starts in two minutes`): `#20` starts a 20-minute sprint. `#3 20` is still refused.
-- [ ] `docs/sprinting/todos.md`: take out the four typed forms (`@Sprinto todo-progress`, `progress`, `taskdone`, `task-progress`). They only tell the writer to use `/todo-progress`. In v1.89 they have no buttons, and they post the name of a lone to-do to the channel, so this can also go sooner.
-- [ ] `docs/help/curious.md`, `sprintmc`: replace the quoted reply with the new one, and cut the paragraph under it about `/settings roles`, which the reply now covers.
-- [ ] `docs/help/emojipet.md`, "While you're in a sprint": the buttons are greyed out with no companion too, and on the website and in the Focus Lounge.
+- [x] `docs/sprinting/sprint.md`, the row about notes (`20 in 2 // starts in two minutes`): `#20` starts a 20-minute sprint. `#3 20` is still refused.
+- [x] `docs/sprinting/todos.md`: take out the four typed forms (`@Sprinto todo-progress`, `progress`, `taskdone`, `task-progress`). They only tell the writer to use `/todo-progress`. In v1.89 they have no buttons, and they post the name of a lone to-do to the channel, so this can also go sooner.
+- [x] `docs/help/curious.md`, `sprintmc`: replace the quoted reply with the new one, and cut the paragraph under it about `/settings roles`, which the reply now covers.
+- [x] `docs/help/emojipet.md`, "While you're in a sprint": the buttons are greyed out with no companion too, and on the website and in the Focus Lounge.
 
 If the release also has the owner's 2026-12-12 decisions on chains:
 
-- [ ] `docs/sprinting/chains.md`: the paragraph that says `/final 1300` from a writer who hasn't joined the next round joins them to it ("If you haven't joined the next round, use /late"). The count now goes on the round that ended, the same as for a writer who has joined.
-- [ ] `no more` now takes only the writer out of the later rounds, with or without a count. Take it out of the ways to stop a chain early in `docs/sprinting/chains.md` ("Stop a chain early"), `docs/sprinting/sprint.md` ("Stopping a chain early"), `docs/help/faq.md` ("(or `no more`) ends the chain") and `docs/sprinting/admin-sprint.md` ("### last one"). Add `@Sprinto no more` and `@Sprinto 1250 no more` to the passage on leaving the later rounds, and change the `no more` row in `docs/sprinting/words.md`, which says it reads as `final`.
-- [ ] Teach `/sprint last round` where the pages lead with `/sprint last one`: `last one` also means "leave the later rounds myself" in `/final 100 last one`.
-- [ ] `docs/help/settings.md`: add a row for the **Patreon requests** switch (the website called it "Patreon asks" until now), under Post-sprint text, and mention it in the Post-sprint text row ("While it's off, the panel shows Quotes and Family-friendly struck through").
+- [x] `docs/sprinting/chains.md`: the paragraph that says `/final 1300` from a writer who hasn't joined the next round joins them to it ("If you haven't joined the next round, use /late"). The count now goes on the round that ended, the same as for a writer who has joined.
+- [x] `no more` now takes only the writer out of the later rounds, with or without a count. Take it out of the ways to stop a chain early in `docs/sprinting/chains.md` ("Stop a chain early"), `docs/sprinting/sprint.md` ("Stopping a chain early"), `docs/help/faq.md` ("(or `no more`) ends the chain") and `docs/sprinting/admin-sprint.md` ("### last one"). Add `@Sprinto no more` and `@Sprinto 1250 no more` to the passage on leaving the later rounds, and change the `no more` row in `docs/sprinting/words.md`, which says it reads as `final`.
+- [x] Teach `/sprint last round` where the pages lead with `/sprint last one`: `last one` also means "leave the later rounds myself" in `/final 100 last one`.
+- [x] `docs/help/settings.md`: add a row for the **Patreon requests** switch (the website called it "Patreon asks" until now), under Post-sprint text, and mention it in the Post-sprint text row ("While it's off, the panel shows Quotes and Family-friendly struck through").
 
 ## Settled 2026-09-30
 

@@ -112,6 +112,8 @@ If you haven't joined, a count you give with {{<slashembed name="words">}} or {{
 
 {{<slashembed name="final" >}} with no number joins you with 0 starting words and marks you done.
 
+In the break between rounds of a chain, a final count doesn't join you to the next round. See [Final counts during a break]({{<relref "chains" >}}#final-counts-during-a-break).
+
 ### When Sprinto asks about a count
 
 Sprinto asks before it accepts a word count that looks like a mistake:
@@ -144,7 +146,8 @@ If the number is right, add `please`: {{<slashembed name="words" key0="count" va
 | `fifty new`, `twenty` | 50 new, 20. Spelled-out numbers work for zero to ten, fifteen, and the tens up to sixty, but not for combined numbers such as "twenty five". |
 | `500ish`, `about 500` | 500. Sprinto reads the first number it finds. |
 | `none`, `nothing`, `nada` | `0 new` |
-| `no more` | `final` |
+| `no more` | `final`. In a chain, it also takes you out of the later rounds: see [Give a final count and leave the later rounds]({{<relref "chains" >}}#give-a-final-count-and-leave-the-later-rounds). On its own, `@Sprinto no more` isn't a final count, and only takes you out of the later rounds: see [Leave a chain]({{<relref "chains" >}}#leave-a-chain). |
+| `nothing more`, `nothing else` | `final`. In a chain, you stay in the later rounds. |
 | `idk` | During the sprint: no change, and the reply is "I don't know either." After time's up: adds 5 words to your count, and the reply is "I don't know either. Let's just say 5 then." |
 
 ## Saying something with your count

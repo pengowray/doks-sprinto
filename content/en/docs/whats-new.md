@@ -118,9 +118,13 @@ You can add options to either one, with an optional `but`:
 
 `all` carries your total forward into each round, and `all 1000` does the same starting from 1,000 words. To start every round from 0, use `all 0`. {{<slashembed name="leave" >}} takes you out of the chain.
 
-**`/final` marks you done for the round you're in, and you stay in the later rounds you joined.** To leave the later rounds too, use `/final 1250 no more`. See [Give a final count in a chain]({{<relref "chains" >}}#give-a-final-count-in-a-chain).
+**`/final` marks you done for the round you're in, and you stay in the later rounds you joined.** To leave the later rounds too, add `no more` to your count, such as `/final 1250 no more` or `/words 1250 no more`. See [Give a final count in a chain]({{<relref "chains" >}}#give-a-final-count-in-a-chain).
 
-**`last one` stops a chain after the round that's running.** That round finishes as usual, and the rest of the chain is dropped. `last round`, `last block`, `last focus` and `last sprint` also stop the chain. The person who started the chain, or a {{<role "@Sprint MC">}}, can stop a chain this way.
+**In the break between rounds, a final count is for the round that has just ended.** `/final 1300` sets your count on that round's scoreboard to 1,300 words, as `/late 1300` would, and doesn't add you to the next round. If you're already in the next round, you stay in it. If you weren't in the round that ended, or its late edits have closed, Sprinto refuses the count and says why.
+
+**`@Sprinto no more` takes you out of the later rounds of a chain.** The chain continues for everyone else. During a round, you stay in that round and still give your word count for it, and the reply has a button to rejoin the later rounds. In the break, you also leave the round that's about to start.
+
+**`/sprint last round` stops a chain after the round that's running.** That round finishes as usual, and the rest of the chain is dropped for everyone. `@Sprinto last round` works too, and so do `last one`, `last sprint`, `last block`, `last focus`, `stop after this`, `wrap up` and `end chain`. The person who started the chain, or a {{<role "@Sprint MC">}}, can stop a chain this way.
 
 See [Chain sprints]({{<relref "chains" >}}) for more, and [Chain timing]({{<relref "chain-timing" >}}) for diagrams.
 
@@ -165,7 +169,7 @@ See [Chain sprints]({{<relref "chains" >}}) for more, and [Chain timing]({{<relr
 {{<slash name="sprint" key0="options" val0="30 chime -5,-1" >}}
 {{<slash name="sprint" key0="options" val0="45 chime 50%" >}}
 
-In a chime time, a minus sign counts back from the end of the sprint, and a plain number counts forward from the start. A sprint can have up to 5 chimes. `no chime` or `no bell` turns off the channel's default chimes.
+In a chime time, a minus sign counts back from the end of the sprint, and a plain number counts forward from the start. A sprint can have up to 5 chimes. `no chime` or `no bell` turns off the channel's default chimes. A chime outside the sprint isn't posted. For example, `/sprint explain for 20 chime 30` says the chime 30 minutes in is outside the sprint.
 
 **By default, a chime pings nobody.** To be @-mentioned by a sprint's last chimes, set **Max chimes** in {{<slashembed name="settings me" >}} to how many chimes should ping you, from 0 to 5. The default is 0.
 
@@ -219,6 +223,8 @@ In a chime time, a minus sign counts back from the end of the sprint, and a plai
 
 **A number on its own after an option's value starts a new option.** `in 5 10` is a 10-minute sprint that starts in 5 minutes, and `for 20 5` is a 20-minute sprint that starts in 5 minutes. A number after hours is still minutes of the same time: `in 1h 30` waits 90 minutes.
 
+**`#20` works as a length.** `/sprint #20` starts a 20-minute sprint, and `#20 in 5` and `#20 x3` work too. The `#` is read only at the start of the sprint options, and only when nothing else in them could be the length.
+
 **A channel default that no longer fits is skipped.** If later changes to the server's settings put a channel's default sprint out of range, Sprinto skips that default and runs an ordinary sprint. `/explain` says which part was skipped.
 
 **Undo and redo work, up to 100 steps back.**
@@ -227,7 +233,7 @@ See [Sprint (all options)]({{<relref "sprint" >}}) for the full list.
 
 ## Pets are a collection now
 
-**You keep a collection of pets, and pick one to sprint with you.** The old bot gave you a single emoji pet. The pet in your **companion seat** is your **companion**. You have one companion at a time, and you can't swap companions during a sprint, because your companion is already on the scoreboard. Everything is in one panel:
+**You keep a collection of pets, and pick one to sprint with you.** The old bot gave you a single emoji pet. The pet in your **companion seat** is your **companion**. You have one companion at a time, and you can't swap companions during a sprint, because your companion is already on the scoreboard. **Activate (for sprints)** and **Set inactive** are grayed out until the sprint's word counts are in. Everything is in one panel:
 
 {{<slash name="pets" >}}
 
@@ -313,6 +319,7 @@ The status changes as soon as Discord's status page reports a problem, without w
 
 - **Replies to feedback reach you.** {{<slashembed name="feedback" >}} still posts anonymously to the support server. If I reply, the reply is posted in the channel you sent the feedback from, so you don't have to join the support server to hear back.
 - **I can post notices to every server without an update to Sprinto.** They appear under the sprint results, in the same place as the quotes, and each server sees each notice once. The old bot's notices were written into its code, which is why the last of them expired in 2021.
+- **You can hide notices that ask for Patreon support.** Turn off **Patreon requests** in {{<slashembed name="settings channel" >}} or {{<slashembed name="settings server" >}}. It's on by default.
 - **`for 30 minutes starting in 8 min` works.** The old bot rejected it as an unknown option.
 - **A message wrapped in underscores isn't read as a command**, however many words are in it. `_takes a deep breath_` used to be read as a command, from its first word.
 - **The random phrases rotate as intended**, so the same one comes up less often.

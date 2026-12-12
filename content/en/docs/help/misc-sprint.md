@@ -20,9 +20,9 @@ Mark yourself done without changing your word count. When time's up, Sprinto doe
 
 `finalize`, `finalise` and `finally` also work.
 
-If you haven't joined, `/final` joins you with a starting count of 0 words and marks you done: `You have joined with 0 starting words and marked done.`
+If you haven't joined, `/final` joins you with a starting count of 0 words and marks you done: `You have joined with 0 starting words and marked done.` In the break between rounds of a chain, `/final` doesn't join you to the next round. See [Final counts during a break]({{<relref "chains" >}}#final-counts-during-a-break).
 
-In a chain, `/final` marks you done for the round you're in, and you stay in any later rounds you joined. To leave the later rounds too, use `/final no more`. See [Give a final count in a chain]({{<relref "chains" >}}#give-a-final-count-in-a-chain) on the Chain sprints page.
+In a chain, `/final` marks you done for the round you're in, and you stay in any later rounds you joined. To leave the later rounds too, use `/final no more`. To leave the later rounds without marking yourself done, use `@Sprinto no more`. See [Give a final count in a chain]({{<relref "chains" >}}#give-a-final-count-in-a-chain) on the Chain sprints page.
 
 ### Final _count_
 
@@ -45,7 +45,7 @@ Sprinto answers `Word count updated: 1,200 words (200 new). Marked done.`
 
 {{<atsprintoembed "1200 final" >}} works because `@Sprinto` followed by a number is a word count, the same as {{<slashembed name="words" key0="count" val0="1200" >}}.
 
-If you haven't joined, `/final 1200` joins you with a starting count of 1,200 words and 0 new words, and marks you done. To get credit for words you wrote, see [If you forgot to join]({{<relref "words" >}}#if-you-forgot-to-join).
+If you haven't joined, `/final 1200` joins you with a starting count of 1,200 words and 0 new words, and marks you done. To get credit for words you wrote, see [If you forgot to join]({{<relref "words" >}}#if-you-forgot-to-join). In the break between rounds of a chain, `/final 1200` doesn't join you to the next round. It goes on the scoreboard of the round that has just ended, if you were in that round and late edits are still open. See [Final counts during a break]({{<relref "chains" >}}#final-counts-during-a-break).
 
 You can still change your word count after {{<slashembed name="final" >}}. `/final` only tells Sprinto not to wait for you once everyone else's counts are in. A plain word count after `/final`, such as {{<slashembed name="words" key0="count" val0="1300" >}}, takes the final back: you're no longer marked done, and Sprinto waits for your count again. A [`tare`](#tare) does the same.
 

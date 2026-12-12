@@ -103,11 +103,12 @@ In a chain, `/go` during the break starts the next round now. The round's writin
 
 If starting now would make the round longer than the room's longest sprint, Sprinto refuses, such as `Sorry, starting now would make this round 125 minutes, over this room's 120 minutes limit.` The round length in this reply includes the time for word counts.
 
-### last one
+### last round
 
-{{<slash name="sprint" key0="options" val0="last one" >}}
-{{<atsprinto "last one" >}}
+{{<slash name="sprint" key0="options" val0="last round" >}}
+{{<atsprinto "last round" >}}
 {{<alts>}}
+{{<atsprinto "last one" >}}
 {{<atsprinto "end chain" >}}
 {{<atsprinto "stop after this" >}}
 {{<atsprinto "wrap up" >}}

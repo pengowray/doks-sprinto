@@ -221,7 +221,9 @@ To mark yourself done and leave the later rounds in one command, add `no more` o
 {{<alts "Synonyms" >}}
 {{<slash name="final" key0="count" val0="1250 last" >}}
 {{<slash name="final" key0="count" val0="1250 and no more" >}}
+{{<slash name="words" key0="count" val0="1250 no more" >}}
 {{<slash name="words" key0="count" val0="1250 final and no more" >}}
+{{<atsprinto "1250 no more" >}}
 {{</alts>}}
 
 {{< reply >}}
@@ -233,13 +235,22 @@ Final count for the chain: 1,250 words (250 new).
 
 To go back into the later rounds, press **Rejoin the rest of the chain**, or use {{<slashembed name="undo" >}} straight after the command. `/undo` also takes back the final count.
 
-With `/words`, include the word `final`: `/words 1250 no more` is a final count for this round only.
+With `/words`, put `final` before `last`: `/words 1250 final last`. `nothing more` and `nothing else` give a final count for this round only, and you stay in the later rounds.
 
 ### Final counts during a break
 
-If you've joined the next round, a count you give with `/final` in the break goes on the scoreboard of the round that has just ended, the same as {{<slashembed name="late" >}}. For example, `/final 1300` in the break after round 2 replies "Round 2 word count updated: 1,300 words (300 new)". You can do this until late edits for that round close. You stay in the round that's about to start. To leave it and the rest of the chain, use `/final 1300 no more`.
+A count you give with `/final` in the break goes on the scoreboard of the round that has just ended, the same as {{<slashembed name="late" >}}. For example, `/final 1300` in the break after round 2 replies "Round 2 word count updated: 1,300 words (300 new)". You can do this until late edits for that round close. If you've joined the round that's about to start, you stay in it. To leave it and the rest of the chain, use `/final 1300 no more`.
 
-If you haven't joined the next round, use {{<slashembed name="late" key0="count" val0="1300" >}} to change your count. `/final 1300` would join you to the next round with a starting count of 1,300 words, and mark you done.
+If you aren't in the round that's about to start, `/final` doesn't join you to it. While late edits for round 2 are open, `/final` with no number replies with your count on round 2's scoreboard: "Final count for the chain: 1,300 words (300 new)." In the following two cases, Sprinto doesn't record your count, and after a slash command only you see the reply:
+
+| Case | Reply |
+| --- | --- |
+| Late edits for round 2 have closed | "Sorry, round 2 is no longer taking late updates, so your word count was not recorded." |
+| You weren't in round 2, or you left it before it ended | "Sorry, you weren't in round 2, so your count was not recorded. Use `/join` to join round 3." |
+
+With no number, the reply leaves out the part that says your count was not recorded.
+
+To join the next round, use {{<slashembed name="join" >}}, a count without `final` such as `/words 1300`, or `/final 1300 next`.
 
 ## Leave a chain
 
@@ -248,20 +259,22 @@ If you haven't joined the next round, use {{<slashembed name="late" key0="count"
 | {{<slashembed name="leave" >}} | Leave the round that is running and the rest of the chain. |
 | `leave next` | Cancel your sign-up for the next round. You stay in the round that is running. |
 | `leave all` | Cancel your sign-up for every round after this one. You stay in the round that is running. |
+| `no more` | Leave every round after this one, with a button to rejoin. You stay in the round that is running, and Sprinto still waits for your count at time's up. In a break, you also leave the round that's about to start. |
 
 `leave all` replies "Okay, you're no longer down for the rounds after this one. You're still in this round. Use `/leave` if you want out of that too."
+
+{{<atsprintoembed "no more">}} during round 2 replies "You have left the rest of the chain. You're still in round 2. Use `/leave` to leave it too." with a **Rejoin the rest of the chain** button. If you joined only the next round, the button names that round, such as **Rejoin round 3**. To go back into the later rounds, press the button, or use {{<slashembed name="undo" >}} straight after `no more`. This `/undo` leaves your count as it was.
 
 If you joined every round with `all`, `leave next` changes nothing and replies "You asked to join every round, so you're still in for the next one. `/leave` to drop out of the chain."
 
 ## Stop a chain early
 
-{{<slash name="sprint" key0="options" val0="last one" >}}
+{{<slash name="sprint" key0="options" val0="last round" >}}
 {{<alts "Synonyms" >}}
-{{<atsprinto "last round" >}}
+{{<atsprinto "last one" >}}
 {{<atsprinto "last sprint" >}}
 {{<atsprinto "last block" >}}
 {{<atsprinto "last focus" >}}
-{{<atsprinto "no more" >}}
 {{<atsprinto "stop after this" >}}
 {{<atsprinto "stop after this one" >}}
 {{<atsprinto "wrap up" >}}
@@ -277,9 +290,13 @@ The round that is running finishes as usual, and the rest of the chain is droppe
 
 The final scoreboard then says "🙂 Last one: The chain sprints have been stopped early." Anyone else who tries it gets "Sorry, only the sprinter who started this or a Sprint MC can end the chain early."
 
+In the last round, `/sprint last round` replies "Nothing follows this sprint anyway. `/cancel` to call off the one running."
+
 To stop the round that is running as well, use {{<slashembed name="cancel" >}}. `/cancel` ends the whole chain. If other people are in the sprint, it starts a [vote to cancel]({{< relref "words" >}}#vote-to-cancel).
 
 If nobody else is in the sprint, `/cancel` ends the chain at once, with no vote. The person who started the chain can also end it without a vote before the first round starts or during a break.
+
+`no more` doesn't stop the chain. It takes only you out of the later rounds: see [Leave a chain](#leave-a-chain). When the sprinter who started the chain or a Sprint MC types `no more`, the reply adds a line such as "To end the chain for everyone after round 2, use `/sprint last round`."
 
 A chain also stops if nobody joins. Sprinto posts no scoreboard for a round nobody joined, and the chain goes on. After two empty rounds in a row, the chain ends:
 

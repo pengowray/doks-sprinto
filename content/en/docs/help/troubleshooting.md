@@ -165,7 +165,7 @@ Thanks for your patience and support.
 - You can manage Sprinto in the **Integrations** section of your **Server Settings** Note: this isn't available on Discord mobile.
 - To use Sprinto's slash commands, people need the **Use Application Commands** permission. Role locking can cause issues.
 
-Discord required bots to switch to slash commands. Sprinto needed a surprising amount of work to keep working with the new system, and it's still a work in progress. Some less common commands work only with `@Sprinto`, for example `@Sprinto tare 1000`, `@Sprinto who`, `@Sprinto roll 2d6` and `@Sprinto last one`.
+Discord required bots to switch to slash commands. Sprinto needed a surprising amount of work to keep working with the new system, and it's still a work in progress. Some less common commands work only with `@Sprinto`, for example `@Sprinto tare 1000`, `@Sprinto who` and `@Sprinto roll 2d6`.
 
 ### Limit who can start and join sprints
 

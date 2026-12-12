@@ -79,8 +79,9 @@ Sorry, starting now would make this round 70 minutes, over this room's 60 minute
 
 More chain commands:
 
-- {{<atsprintoembed "last one">}} (or `no more`) ends the chain after the round that's running.
-- {{<slashembed name="join" key0="word-count" val0="all">}} (or `join all`) joins you to every remaining round, with a starting count of 0 in each round. `join all same` carries your total from one round into the next.
+- {{<slashembed name="sprint" key0="options" val0="last round">}} (or `@Sprinto last round`) ends the chain after the round that's running.
+- {{<atsprintoembed "no more">}} takes you out of the later rounds. The chain goes on for everyone else.
+- {{<slashembed name="join" key0="word-count" val0="all">}} (or `join all`) joins you to every remaining round. Each round starts from your count at the end of the round before. `join all 0` starts every round from 0.
 - {{<slashembed name="leave" key0="what" val0="next">}} gives up your place in the next round and keeps you in this one.
 - {{<slashembed name="sprint" key0="options" val0="again">}} runs the last sprint in the channel again, and random lengths are rolled again. `again chain` repeats a whole chain, and `identical` repeats the exact same times.
 

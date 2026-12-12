@@ -140,7 +140,7 @@ No channel or server default is set. The buttons below set one for this channel.
 {{<button "🔕 No chime" "success">}}
 {{</buttons>}}
 
-Click **This channel** first if you only want to change this one channel. Green buttons show the start time, length and chime in effect right now. Click a button to add its option to the default for the server or channel you selected; the button gets a ✓. Click a button with a ✓ to remove its option again. On a new server, **Reset to built-in** is greyed out, because there is nothing set to clear. When **This channel** is selected, the same button reads **Clear channel override**.
+Click **This channel** first if you only want to change this one channel. Green buttons show the start time, length and chime in effect right now. Click a button to add its option to the default for the server or channel you selected; the button gets a ✓. Click a button with a ✓ to remove its option again. On a new server, **Reset to built-in** is grayed out, because there is nothing set to clear. When **This channel** is selected, the same button reads **Clear channel override**.
 
 Only a Sprint Admin gets the buttons. Everyone else sees the text.
 

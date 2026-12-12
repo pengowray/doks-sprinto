@@ -100,12 +100,6 @@ The short form with only a number works for a to-do that already has an amount. 
 ## Say how it went
 
 {{<slash name="todo-progress" >}}
-{{<alts>}}
-{{<atsprinto "todo-progress" >}}
-{{<atsprinto "progress" >}}
-{{<atsprinto "taskdone" >}}
-{{<atsprinto "task-progress" >}}
-{{</alts>}}
 
 `/todo-progress` lists your to-dos, and only you see it. For each to-do, pick one of three answers: **Done**, **Got somewhere** or **Not this time**. While you're in the sprint, you can also choose **Remove from this sprint**. With one to-do, the list shows its name and a button for each choice:
 
@@ -129,6 +123,8 @@ Doing to-dos? Say how they went with `/todo-progress`.
 
 - Until late edits close, `/todo-progress` lists the to-dos from the sprint that just ended. If you answer or change an answer, Sprinto updates the posted scoreboard.
 - After late edits close, `/todo-progress` lists up to 5 to-dos that you've worked on in any sprint in the past day.
+
+Typing `@Sprinto todo-progress` gets the answer "Use the slash command `/todo-progress` instead. It shows your to-dos only to you."
 
 If you had no to-dos, Sprinto replies with an example to add one. The example to-do changes each time:
 
