@@ -136,7 +136,7 @@ Added on 2026-12-11:
 
 ## After the bot release that follows v1.89 (added 2026-12-12)
 
-**Done on `rust-release` on 2026-12-12, for bot v1.90 (built, not yet deployed). Merge to `master` only after v1.90 is live**, then tag the publish. The edits also cover `whats-new.md`, `words.md`, `misc-sprint.md`, `troubleshooting.md` and "grayed out" spelling on three pages.
+**Published 2026-12-12 (tag `live-2026-12-12b`), after bot v1.90 went live the same day.** The edits also cover `whats-new.md`, `words.md`, `misc-sprint.md`, `troubleshooting.md` and "grayed out" spelling on three pages.
 
 - [ ] When the owner turns on automatic Patreon requests (admin /news page), the **Patreon requests** row in `docs/help/settings.md` should mention them too. It now names only news updates.
 
